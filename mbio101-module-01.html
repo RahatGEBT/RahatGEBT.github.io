@@ -874,7 +874,7 @@ function finish(){if(!S.quiz.passed)return;$('fintitle').textContent='Module 101
  const d=new Date(),ds=d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
  $('finbody').innerHTML=`<p><label for="nm">Your name for the completion card</label><br><input type="text" id="nm" value="${(S.name||'').replace(/[&<>"']/g,'')}" placeholder="Full name"></p>
  <div class="cert"><small>Completion record</small><h2>Cells, Genes and Heredity</h2><div class="nm" id="nmout">${S.name?S.name.replace(/[&<>"']/g,''):'Your name'}</div><p>completed Module 101.01 of MBIO 101 Foundations of Molecular Biology, best quiz score ${S.quiz.best}/10.</p><small>${ds} · ID ${id} · about 75 minutes of study</small><small>Saved only in this browser. Not an academic credit.</small></div>
- <p>Next: Module 101.02 Chemistry of Life and Nucleotides.</p>`;
+ <p>Next: <a href="mbio101-module-02.html">Module 101.02 Chemistry of Life and Nucleotides →</a></p>`;
  $('nm').oninput=e=>{S.name=e.target.value;$('nmout').textContent=S.name||'Your name';save()}}
 
 
