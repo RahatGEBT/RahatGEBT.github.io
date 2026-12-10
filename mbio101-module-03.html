@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MBIO 101.03 DNA Structure and Evidence</title>
+<meta name="claude:search" content="An interactive e-learning module on DNA structure and the evidence that DNA is the genetic material, for an introductory molecular biology course: Griffith’s transformation, the Avery–MacLeod–McCarty enzyme tests, the Hershey–Chase blender experiment, Chargaff’s rules, the double helix and X-ray evidence, writing complementary antiparallel strands, and a Bangladesh case study on forensic DNA profiling, with a graded quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&family=Hind+Siliguri:wght@400;600&display=swap">
+<style>
+/* VOICE everyday learning: friendly, clear, confident
+   IDEA a BioSol Centre course page: deep teal and terracotta, clean and calm
+   PICTURE mice to test tube to virus to double helix, then working labs (Griffith mouse experiment, Avery enzyme test, Hershey-Chase blender, base calculator, spinning helix, strand writer, family matching)
+   COLOUR white ground, deep teal dominant, terracotta orange buttons and accents
+   TYPE Inter + IBM Plex Mono + Hind Siliguri for Bangla
+   LAYOUT top bar, chapter rail left on laptop, one lesson at a time; on phone chapter chips on top, sticky prev/next at bottom */
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#16262a;--mute:#56676b;--hx:#0c5059;--hxd:#0c5059;--eo:#c4703f;--eos:#fbefe6;--pan:#eef4f4;--line:#d9e4e5;--hi:#f2a65e;--ok:#137a4f;--oks:#e3f5ec;--no:#b8322a;--nos:#fbe7e5}
+@supports not (color:light-dark(#000,#fff)){@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1a1c;--ink:#e6efef;--mute:#9fb3b5;--hx:#7cc6c4;--hxd:#0a2e33;--eo:#e59563;--eos:#33231a;--pan:#182527;--line:#2a3b3e;--ok:#5fd39b;--oks:#15301f;--no:#ff8a80;--nos:#3a1714}html:not([data-theme=light]) .mem{background:#2b2412;border-color:#a8823a}html:not([data-theme=light]) .mem>div>b{color:#f2c071}}:root[data-theme=dark]{--bg:#0f1a1c;--ink:#e6efef;--mute:#9fb3b5;--hx:#7cc6c4;--hxd:#0a2e33;--eo:#e59563;--eos:#33231a;--pan:#182527;--line:#2a3b3e;--ok:#5fd39b;--oks:#15301f;--no:#ff8a80;--nos:#3a1714}html[data-theme=dark] .mem{background:#2b2412;border-color:#a8823a}html[data-theme=dark] .mem>div>b{color:#f2c071}}
+@supports (color:light-dark(#000,#fff)){:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a1c);--ink:light-dark(#16262a,#e6efef);--mute:light-dark(#56676b,#9fb3b5);--hx:light-dark(#0c5059,#7cc6c4);--hxd:light-dark(#0c5059,#0a2e33);--eo:light-dark(#c4703f,#e59563);--eos:light-dark(#fbefe6,#33231a);--pan:light-dark(#eef4f4,#182527);--line:light-dark(#d9e4e5,#2a3b3e);--hi:#f2a65e;--ok:light-dark(#137a4f,#5fd39b);--oks:light-dark(#e3f5ec,#15301f);--no:light-dark(#b8322a,#ff8a80);--nos:light-dark(#fbe7e5,#3a1714)}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}html{scroll-padding-top:120px}.lesson{scroll-margin-top:120px}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Inter,system-ui,sans-serif;line-height:1.1;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:19px}
+p{margin:.6em 0;max-width:68ch}a{color:var(--hx)}
+button{font:600 16px Inter,system-ui,sans-serif;cursor:pointer;border-radius:6px;border:2px solid #c4703f;background:#c4703f;color:#fff;padding:10px 18px;min-height:44px}
+button:hover{filter:brightness(.93)}
+button.ghost{background:transparent;color:var(--hx);border-color:var(--hx)}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--eo);outline-offset:2px}
+.bn{font-family:"Hind Siliguri",sans-serif}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1.06)}100%{opacity:1;transform:none}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes grow{from{transform:scaleX(0)}}
+.paged .lesson.on>*{animation:rise .55s cubic-bezier(.2,.7,.3,1) both;animation-delay:calc(var(--i,0)*70ms)}
+.wob{animation:shake .35s}.popin{animation:pop .5s both}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:#0c5059;color:#fff;display:flex;align-items:center;gap:14px;padding:10px max(3vw,16px);flex-wrap:wrap}
+.top b{font-family:Inter,system-ui,sans-serif;font-size:17px}.top .sub{color:#cfe5e6;font-size:14px}
+.meter{flex:1 1 160px;display:flex;align-items:center;gap:10px;font-size:14px;color:#cfe5e6}
+.meter i{display:block;flex:1;height:8px;border-radius:8px;background:#ffffff2a;overflow:hidden}.meter i s{display:block;height:100%;width:0;background:var(--hi);transition:width .3s}
+.top a.syl{color:#cfe5e6;font-size:14px;text-decoration:none;margin-right:8px}.top a.syl:hover{color:#fff}
+.top button{background:#c4703f;border-color:#c4703f;color:#fff;padding:8px 16px}
+.shell{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1240px;margin:0 auto}
+.rail{position:sticky;top:64px;align-self:start;padding:22px 12px 22px max(16px,1vw)}
+.rail a{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:9px;text-decoration:none;color:var(--ink);font-size:15px}
+.rail a .d{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:700}
+.rail a.done .d{background:var(--hx);border-color:var(--hx);color:var(--bg)}
+.rail a.on{background:var(--pan);font-weight:700}
+.rail a.quiz{color:var(--eo);font-weight:700}
+main{padding:26px max(4vw,16px) 110px}
+.paged .lesson{display:none}.paged .lesson.on{display:block}
+.lesson+.lesson{border-top:1px solid var(--line);margin-top:40px;padding-top:30px}.paged .lesson+.lesson{border:0;margin:0;padding:0}
+ .fun{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;border:2px dashed var(--eo);background:var(--eos);border-radius:14px;padding:12px 16px;margin:20px 0}
+.fun svg{width:40px;height:40px}.fun b{display:block;color:var(--eo);font-size:14px}.fun p{margin:2px 0;font-size:16px}
+.top .bnt{background:transparent;border:1.5px solid #ffffff88;color:#fff;font:600 14px "Hind Siliguri",Inter,sans-serif;padding:6px 12px;min-height:36px}
+.top .bnt[aria-pressed=true]{background:#fff;color:#0c5059}
+.bnc{display:none}body.bn-on .bnc{display:table-cell}
+.tip .bn{display:none}body.bn-on .tip .bn{display:block}
+@media(max-width:600px){body.bn-on .stack td.bnc{display:block}}
+.kick{font:600 14px Inter,system-ui,sans-serif;color:var(--eo);margin-bottom:6px}
+.pager{position:fixed;left:0;right:0;bottom:0;z-index:4;background:var(--bg);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px max(4vw,16px)}
+.pager span{font-size:14px;color:var(--mute);text-align:center}
+@media(max-width:860px){.shell{grid-template-columns:1fr}.rail{position:static;display:flex;overflow-x:auto;gap:6px;padding:10px 16px;border-bottom:1px solid var(--line)}.rail a{flex:none;white-space:nowrap;padding:7px 10px;background:var(--pan)}.rail a .t{display:none}.rail a.on .t{display:inline}.top .sub{display:none}}
+</style>
+<style>
+.refs{margin:28px 0 0;padding-top:14px;border-top:1px dashed var(--line)}
+.refs h3{font-size:15px;margin:0 0 2px}.refs>p{font-size:13px;color:var(--mute);margin:0 0 8px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:8px}
+.rc{display:flex;flex-direction:column;gap:3px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 11px;font-size:13px;line-height:1.45}
+.rc:hover{border-color:var(--hx)}
+.rt{display:inline-flex;gap:4px;align-items:center;font:600 11px Inter,system-ui,sans-serif;color:#fff;border-radius:20px;padding:1px 8px 1px 6px;width:max-content}
+.rt svg{width:11px;height:11px}
+.t-j{background:var(--hx)}.t-v{background:#b23b3b}.t-d{background:#2f7d5b}.t-i{background:#a8651b}
+.rc b{font:600 13.5px/1.3 Inter,system-ui,sans-serif}
+.rc .m{font-size:12px;color:var(--mute)}
+.rc .look{font-size:13px;flex:1;margin:2px 0}.rc .look em{font-style:normal;font-weight:700;color:var(--eo)}
+.rc a.go{align-self:flex-start;font:600 13px Inter,system-ui,sans-serif;text-decoration:none;color:var(--hx)}
+.rc a.go:hover{text-decoration:underline}
+</style>
+<style>
+/* new interactive graphics */
+.zoomx,.cellx,.garden,.rbcx,.match{background:var(--pan);border-radius:16px;padding:16px;margin:18px 0}
+.zoomx{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:center}
+#zx{display:block;width:100%;height:auto;border-radius:12px;background:#0c5059}
+#zx .lv{opacity:0;transition:opacity .6s}#zx .lv.on{opacity:1}
+.zx-side input[type=range],.rbc-ctl input{width:100%;accent-color:#c4703f}
+.zx-side .seg{margin-bottom:6px}.zx-side h3{margin:10px 0 4px}.zx-side p{margin:0;font-size:16px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin-top:8px}.leg .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.cellx{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;align-items:center}
+#cx{display:block;width:100%;height:auto}
+#cx .part{cursor:pointer;transition:opacity .3s}#cx.has-sel .part:not(.sel){opacity:.3}#cx.has-sel .part[data-p=cyto]:not(.sel),#cx.has-sel .part[data-p=mem]:not(.sel){opacity:.75}
+#cx .part:focus{outline:none}#cx .part:focus-visible>*{stroke:#c4703f;stroke-width:4}
+.cx-info{background:var(--bg);border-radius:12px;padding:12px 14px;margin-top:10px;min-height:7em;font-size:16px}.cx-info b{display:block;color:var(--hx);font-size:17px;margin-bottom:2px}
+.hint{animation:hint 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes hint{50%{transform:scale(1.25);opacity:.2}}
+.match h3,.garden h3,.rbcx h3{margin:0 0 4px}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:8px}
+.mcol button{display:block;width:100%;text-align:left;background:var(--bg);color:var(--ink);border:2px solid var(--line);margin:0 0 8px;font:600 15px Inter,system-ui,sans-serif;padding:10px 12px;border-radius:10px}
+.mcol button.pick{border-color:var(--hx);background:var(--pan);background:color-mix(in srgb,var(--hx) 12%,var(--bg))}
+.mcol button.ok{border-color:var(--ok);background:var(--oks);color:var(--ok);cursor:default}
+.mcol button.bad{border-color:var(--no);background:var(--nos)}
+.g-steps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.g-step{background:var(--bg);border-radius:12px;padding:12px}.g-step small{display:block;color:var(--mute);font-size:14px;margin-top:4px}
+.g-wide{grid-column:1/-1}.g-wide button{margin:6px 0 8px}
+.peas{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px;min-height:26px}.peas svg{width:22px;height:22px}.f2 svg{width:clamp(16px,3.2vw,22px);height:clamp(16px,3.2vw,22px)}
+.gcount{font-size:16px;margin-top:6px;font-weight:600}
+.cmp2{display:grid;gap:8px;margin-top:12px}.cmp2 div{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.6em;gap:10px;align-items:center;font-size:14px}
+.cmp2 .bar{display:flex;height:22px;border-radius:6px;overflow:hidden}.cmp2 .bar s{display:block;height:100%;transition:width .8s}.cmp2 .r{background:#8aa63a}.cmp2 .w{background:#5b6b2a}
+.cmp2 em{font-style:normal;font-weight:700;text-align:right;white-space:nowrap}
+.rbc-ctl{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px;margin:8px 0}.rbc-ctl label{font-weight:700}
+.rbc-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.rbc-row figure{margin:0;background:var(--bg);border-radius:12px;padding:8px}.rbc-row svg{display:block;width:100%;height:auto}
+.rbc-row figcaption{font-size:14px;text-align:center}
+.cl .disc,.cl .sick{transition:opacity .35s}
+.flash{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:12px;margin:14px 0}
+.fc{background:none;border:0;padding:0;min-height:150px;perspective:900px;color:inherit;text-align:left;font:inherit;cursor:pointer}
+.fc .fi{display:block;position:relative;width:100%;height:100%;min-height:150px;transition:transform .5s;transform-style:preserve-3d}
+.fc[aria-pressed=true] .fi{transform:rotateY(180deg)}
+.fc .f1,.fc .f2{position:absolute;inset:0;border-radius:14px;padding:14px 16px;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;font-size:16px}
+.fc .f1{background:#0c5059;color:#fff;font-weight:700}.fc .f1 small{font-weight:400;color:#cfe5e6;margin-top:8px;font-size:13px}
+.fc .f2{background:var(--eos);border:2px solid var(--eo);transform:rotateY(180deg)}
+.qbar{height:8px;background:#ffffff33;border-radius:8px;overflow:hidden;margin-top:8px;width:min(260px,60vw)}.qbar s{display:block;height:100%;width:0;background:#f2a65e;transition:width .3s}
+.ring{display:flex;gap:16px;align-items:center}.ring svg{flex:none;width:88px;height:88px}
+@media(max-width:700px){.zoomx,.cellx{grid-template-columns:1fr}.rbc-row{grid-template-columns:1fr 1fr 1fr}.g-steps{grid-template-columns:1fr}.cmp2 div{grid-template-columns:7em minmax(0,1fr) 4.2em}}
+@media(max-width:480px){.mgrid{grid-template-columns:1fr 1fr}.mcol button{font-size:14px;padding:8px}.rbc-row figcaption{font-size:13px}}
+</style>
+<style>
+/* reading support boxes */
+.key{border-left:5px solid var(--hx);background:var(--pan);border-radius:0 12px 12px 0;padding:10px 16px;margin:12px 0 16px}
+.key b,.ana>div>b,.mem>div>b,.oops>div>b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.key b{color:var(--hx)}.key p{margin:2px 0;font-size:18px;font-weight:600;max-width:none}
+.ana,.mem,.oops{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;border-radius:14px;padding:14px 16px;margin:18px 0}
+.ana svg,.mem svg,.oops svg{width:40px;height:40px}
+.ana{background:var(--pan);background:color-mix(in srgb,var(--hx) 7%,var(--bg));border:2px solid var(--line);border:2px solid color-mix(in srgb,var(--hx) 30%,transparent)}.ana>div>b{color:var(--hx)}
+.ana h4{margin:2px 0 6px;font-size:18px}.ana p,.mem p,.oops p{margin:6px 0;font-size:16px;max-width:none}
+.lim{font-size:14px!important;color:var(--mute)}
+.mem{background:#fff6e2;background:light-dark(#fff6e2,#2b2412);border:2px solid #e8b04a;border:2px solid light-dark(#e8b04a,#a8823a)}.mem>div>b{color:#a0650f;color:light-dark(#a0650f,#f2c071)}
+.mem ul{margin:6px 0;padding-left:20px}.mem li{margin:4px 0}
+.oops{background:var(--nos);border:2px solid var(--nos);border:2px solid color-mix(in srgb,var(--no) 35%,transparent)}.oops>div>b{color:var(--no)}
+.steplist{counter-reset:k;list-style:none;padding:0;margin:10px 0 16px;display:grid;gap:10px}
+.steplist li{counter-increment:k;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:start;font-size:16px}
+.steplist li::before{content:counter(k);width:30px;height:30px;border-radius:50%;background:var(--hx);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.trio div{background:var(--pan);border-radius:12px;padding:12px;font-size:15px}.trio b{display:block;font-size:17px;color:var(--hx)}
+.strip{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:6px;align-items:start;text-align:center;margin:10px 0 4px}
+.strip svg{width:58px;height:58px;display:block;margin:0 auto 4px}.strip .ar{font:700 26px Inter,sans-serif;color:var(--eo);align-self:center}
+.strip span{font-size:14px;display:block}.strip b{font-size:15px;display:block}
+.nest>div{border-radius:14px;padding:10px 12px 12px;margin-top:6px}
+.nest .n1{background:#0c5059;color:#fff}.nest .n2{background:#1f8a8f;color:#fff}.nest .n3{background:#7cc6c4;color:#0a2e33}.nest .n4{background:#f2a65e;color:#2b1a0c}
+.nest span{display:block;font-size:15px}.nest b{font-size:17px}.nest em{font-style:normal;opacity:.85;display:block;font-size:14px}
+.coins{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center;margin:10px 0}
+.coin{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe7a8,#e8a33d 70%);border:3px solid #a0650f;display:grid;place-items:center;text-align:center;font:700 14px/1.2 Inter,sans-serif;color:#3a2405}
+.coins .op{font:800 26px Inter,sans-serif;color:var(--eo)}
+.tests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}
+.tests div{background:var(--pan);border-radius:12px;padding:12px;font-size:15px}.tests b{display:block;color:var(--hx)}
+.legendbox{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:8px;margin:10px 0}
+.legendbox div{display:flex;gap:8px;align-items:center;font-size:15px}.legendbox svg{width:30px;height:30px;flex:none}
+@media(max-width:640px){.trio,.tests{grid-template-columns:1fr}.strip svg{width:44px;height:44px}.strip span{font-size:13px}}
+</style>
+<style>
+.hero{background:var(--hxd);color:#fff;border-radius:18px;padding:clamp(20px,3vw,36px);margin-bottom:26px}
+.hero h1{color:#fff}.hero p{color:#dcefee}
+.zoom{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.zoom figure{margin:0;background:#ffffff12;border-radius:14px;padding:10px 10px 12px;position:relative}
+.zoom figure+figure::before{content:"";position:absolute;left:-12px;top:50%;width:12px;height:2px;background:var(--hi)}
+.zoom svg{display:block;width:100%;height:auto;aspect-ratio:1}
+.zoom figure{animation:pop .6s both;animation-delay:calc(.3s + var(--n)*.3s)}
+.zoom figure+figure::before{transform-origin:left;animation:grow .4s both;animation-delay:calc(.15s + var(--n)*.3s)}
+.zoom .spin{transform-box:fill-box;transform-origin:center;animation:twist 1.5s ease-in-out infinite}
+@keyframes twist{50%{transform:scaleY(.12)}}
+.zoom .pulse{transform-box:fill-box;transform-origin:center;animation:beat 2.4s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.14)}}
+.zoom .scan{animation:scan 3.2s ease-in-out infinite}
+@keyframes scan{50%{transform:translate(-16px,-24px)}}
+.zoom .glow,.zoom .blink{animation:glow 1.6s ease-in-out infinite}
+@keyframes glow{50%{opacity:.3}}
+.zoom figcaption{font:600 15px Inter,system-ui,sans-serif;margin-top:6px}.zoom small{display:block;color:#cfe5e6;font:400 14px Inter,system-ui,sans-serif}
+@media(max-width:600px){.zoom{grid-template-columns:repeat(2,minmax(0,1fr))}.zoom figure:nth-child(3)::before{display:none}}
+.goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px;margin:18px 0}
+.goal{background:var(--pan);border-radius:14px;padding:16px}.goal b{font:700 30px Inter,system-ui,sans-serif;color:var(--eo);display:block;line-height:1}
+.story{border-left:5px solid var(--eo);background:var(--eos);border-radius:0 14px 14px 0;padding:14px 18px;margin:20px 0}
+.steps{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0;padding:0;list-style:none}.steps li{background:var(--pan);border-radius:30px;padding:6px 14px;font-size:15px}
+</style>
+<style>
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:18px 0;border-radius:14px;overflow:hidden}
+.ladder div{padding:14px;color:#fff;font-size:15px}.ladder b{display:block;font:600 17px Inter,system-ui,sans-serif}
+.ladder div:nth-child(1){background:#3f9ea0}.ladder div:nth-child(2){background:#2b8286}.ladder div:nth-child(3){background:#0e6b70}.ladder div:nth-child(4){background:#0c5059}
+@media(max-width:600px){.ladder{grid-template-columns:1fr 1fr}}
+.tbl{width:100%;border-collapse:collapse;margin:14px 0;font-size:16px}.tbl th,.tbl td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}.tbl th{font:600 15px Inter,system-ui,sans-serif;background:var(--pan)}
+.scroll{overflow-x:auto}
+.tl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:16px 0;padding:0;list-style:none}
+.tl li{border-top:4px solid var(--hx);padding-top:8px;font-size:15px}.tl li b{display:block;font:700 18px Inter,system-ui,sans-serif;color:var(--hx)}.tl li.bd{border-color:var(--eo)}.tl li.bd b{color:var(--eo)}
+@media(max-width:700px){.tl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font:600 13px Inter,system-ui,sans-serif;color:var(--mute)}}
+.check{background:var(--pan);border-radius:16px;padding:18px;margin:26px 0}
+.check h3{color:var(--hx)}.opts{display:grid;gap:8px;margin:10px 0}
+.opts button{background:var(--bg);color:var(--ink);border:2px solid var(--line);text-align:left;font:400 16px Inter,system-ui,sans-serif;padding:10px 14px}
+.opts button.right{border-color:var(--ok);background:var(--oks)}.opts button.wrong{border-color:var(--no);background:var(--nos)}
+.fb{font-size:16px;margin-top:8px}
+</style>
+<style>
+.cells{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}
+.cellcard{background:var(--pan);border-radius:16px;padding:14px}.cellcard svg{display:block;width:100%;height:auto}
+.cellcard h3{margin:4px 0 2px}.cellcard p{font-size:15px;margin:4px 0}
+@media(max-width:600px){.cells{grid-template-columns:1fr}}
+svg text{font:600 13px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--pan);stroke-width:4px}
+.dogma{background:var(--hxd);color:#fff;border-radius:18px;padding:16px;margin:22px 0}
+.dogma h3{color:#fff;margin:0}
+.dhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.dctl{display:flex;gap:10px;align-items:center}.dctl button{color:#fff;border-color:#fff;min-height:40px;padding:6px 14px}
+.dctl input{width:150px;accent-color:var(--hi)}
+.dpanels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dp{margin:0;background:#ffffff10;border-radius:14px;padding:8px}.dp svg{display:block;width:100%;height:auto}
+.dp figcaption{font-size:15px;color:#dcefee;padding:4px 6px}.dp figcaption b{display:block;color:var(--hi);font-family:Inter,system-ui,sans-serif}
+.dogma svg text{fill:#fff;stroke:#0a2e33;font-size:14px}
+#dstage{color:#fff;font-weight:700;margin:10px 4px 0;min-height:1.6em}
+@media(max-width:640px){.dpanels{grid-template-columns:1fr}}
+.sorter{display:grid;gap:10px;margin:12px 0}
+.sortrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 12px}
+.sortrow.ok{border-color:var(--ok);background:var(--oks)}.sortrow.bad{border-color:var(--no);background:var(--nos)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{font:600 14px Inter,system-ui,sans-serif;padding:6px 10px;min-height:40px;background:var(--bg);color:var(--hx);border-color:var(--hx)}
+.seg button.pick{background:var(--hx);color:#fff}
+.sortrow small{display:block;color:var(--mute);font-size:14px}
+@media(max-width:600px){.sortrow{grid-template-columns:1fr}}
+</style>
+<style>
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px;margin:16px 0}
+.term{background:var(--pan);border-radius:14px;padding:14px 16px;border-top:5px solid var(--hx)}
+.term h3{margin:0 0 4px;font-size:18px}.term p{margin:4px 0;font-size:15px}.term .ex{color:var(--mute)}
+.homo{display:grid;grid-template-columns:220px minmax(0,1fr);gap:22px;align-items:center;background:var(--pan);border-radius:16px;padding:16px;margin:16px 0}
+.homo svg{display:block;width:100%;height:auto}.homo .band{transition:fill .4s}
+.homo text.popin{transform-box:fill-box;transform-origin:center}
+.gout{background:var(--bg);border-radius:12px;padding:12px 14px;margin-top:12px;min-height:5.5em}
+@media(max-width:600px){.homo{grid-template-columns:1fr}.homo svg{max-width:220px;margin:0 auto}}
+.chip{border-bottom:2px dotted var(--eo);cursor:pointer;font-weight:700}
+.tip{position:fixed;z-index:9;max-width:min(320px,90vw);background:var(--hxd);color:#fff;border-radius:12px;padding:12px 14px;font-size:15px;box-shadow:0 8px 24px #0004}
+.tip b{font-family:Inter,system-ui,sans-serif;display:block}.tip .bn{font-size:17px;display:block;margin-top:4px}
+.allele{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 6px;border-radius:8px;font:700 16px Inter,system-ui,sans-serif;color:#fff;margin:0 2px}
+.aA{background:#6f8790}.aS{background:#8e3b5e}.aE{background:var(--hx)}.aT{background:var(--eo)}
+</style>
+<style>
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
+.rule{background:var(--pan);border-radius:16px;padding:16px}.rule svg{display:block;width:100%;height:auto;margin-bottom:8px}
+.rule p{font-size:15px}
+@media(max-width:760px){.rules{grid-template-columns:1fr}}
+.segL{animation:segl 3.6s ease-in-out infinite}.segR{animation:segr 3.6s ease-in-out infinite}
+@keyframes segl{0%,15%{transform:none}50%,85%{transform:translate(-45px,56px)}100%{transform:none}}
+@keyframes segr{0%,15%{transform:none}50%,85%{transform:translate(45px,56px)}100%{transform:none}}
+.note{background:var(--eos);border-radius:14px;padding:12px 16px;margin:14px 0}
+</style>
+<style>
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;align-items:start;margin:16px 0}
+@media(max-width:820px){.lab{grid-template-columns:1fr}}
+.panel{background:var(--pan);border-radius:16px;padding:16px}
+.parent{margin-bottom:12px}.parent .lbl{font:600 15px Inter,system-ui,sans-serif;display:block;margin-bottom:6px}
+.pq{display:grid;grid-template-columns:52px repeat(2,minmax(0,1fr));gap:6px;max-width:440px}
+.pq div{min-height:68px;border-radius:12px;display:grid;place-items:center;text-align:center;font-size:13px;padding:4px}
+.pq .g{background:transparent;font:700 18px Inter,system-ui,sans-serif;color:var(--mute);min-height:40px}
+.pq .c{color:#fff;font:700 20px Inter,system-ui,sans-serif;flex-direction:column}.pq .c small{font:400 13px Inter,system-ui,sans-serif;display:block}
+.pq .hid{background:var(--line)!important;color:transparent}
+.o-ok{background:#6f8790}.o-car{background:#3f9ea0}.o-mild{background:#d98a1c}.o-sev{background:#b23b3b}
+.legend{display:grid;gap:8px;margin-top:12px;font-size:15px}.legend div{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;align-items:start}.legend i{width:18px;height:18px;border-radius:5px;margin-top:3px}
+.predict{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.predict button{background:var(--bg);color:var(--hx);border-color:var(--hx)}
+.big{font:700 clamp(36px,6vw,56px)/1 Inter,system-ui,sans-serif;color:var(--eo)}
+.kids{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0 6px;min-height:84px;align-items:flex-end}
+.kids figure{margin:0;text-align:center}.kids figcaption{font:700 14px Inter,system-ui,sans-serif;margin-top:2px}
+.kidph{color:var(--mute);font-size:14px;align-self:center}
+.sim{background:var(--pan);border-radius:16px;padding:14px;margin:14px 0}.sim .lab{margin:0}.sim .panel{background:var(--bg)}
+.sim h4{margin:0 0 8px;font-size:16px}
+.simhead{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:15px}
+.simhead .big{font-size:28px}
+.couple{background:#0c5059;color:#fff;border-radius:20px;padding:6px 14px;font-weight:700}
+.tally{font-size:14px;margin-top:4px}.tbar{position:relative;height:12px;background:var(--line);border-radius:6px;margin:8px 0 2px}
+.tbar s{display:block;height:100%;width:0;background:#b23b3b;border-radius:6px;transition:width .4s}.tbar i{position:absolute;top:-4px;width:3px;height:20px;background:#c4703f;border-radius:2px}
+.kidkey{font-size:13px;color:var(--mute);margin:0 0 6px}.kidkey i{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px -1px 8px}.kidkey span{white-space:nowrap;margin-right:10px}.kidkey i{margin-left:0!important}
+.hb{position:relative;display:block}.hb i{position:absolute;top:-3px;width:3px;height:26px;background:#c4703f;border-radius:2px}
+.histkey{font-size:13px;color:var(--mute);margin-top:6px}.histkey i{display:inline-block;width:3px;height:12px;background:#c4703f;margin:0 4px -1px 0}
+#kids,#kidtext,#tally,#hist,#histtext{scroll-margin-bottom:110px}
+.kid{width:48px;height:60px}
+.hist{display:grid;gap:6px;margin:10px 0}.hist div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 4.5em;gap:8px;align-items:center;font-size:14px}
+.hist s{display:block;height:20px;border-radius:5px;background:var(--hx);transition:width .12s linear}.hist em{font-style:normal;text-align:right;white-space:nowrap}
+</style>
+<style>
+.facts{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;margin:16px 0}
+@media(max-width:760px){.facts{grid-template-columns:1fr}}
+.bars{display:grid;gap:10px}.bars div{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:15px}
+.bars s{display:block;height:26px;border-radius:6px;background:var(--eo)}.bars s.h{background:var(--hx)}.bars em{font-style:normal;font-weight:700;text-align:right;white-space:nowrap}
+.vessel{position:relative;height:150px;border-radius:18px;overflow:hidden;background:linear-gradient(#5b0f2c,#8e1d40 50%,#5b0f2c);margin-bottom:22px}
+.vessel svg{position:absolute;inset:0;width:100%;height:100%}
+.vessel p{position:absolute;left:16px;bottom:10px;right:16px;margin:0;color:#fff;font-weight:700;text-shadow:0 1px 3px #0008}
+.rbc{animation:drift linear infinite}@keyframes drift{from{transform:translateX(-140px)}to{transform:translateX(940px)}}
+.paged #bangladesh.on .bars s{transform-origin:left;animation:grow 1.1s cubic-bezier(.2,.7,.3,1) both}
+.paged #bangladesh.on .bars div:nth-child(2) s{animation-delay:.2s}.paged #bangladesh.on .bars div:nth-child(3) s{animation-delay:.4s}
+.picto{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;max-width:380px;margin:16px 0 4px}
+.picto svg{display:block;width:100%;height:auto}.picto svg *{fill:var(--line);transition:fill .5s}
+.picto svg.hit *{fill:var(--eo)}.picto svg.hit{animation:pop .5s both}
+.src{font-size:14px;color:var(--mute)}.lead{font-size:18px}
+.split{display:flex;gap:16px;flex-wrap:wrap}.split>div{flex:1 1 12em;background:var(--pan);border-radius:14px;padding:14px}.split b.n{font:700 40px/1 Inter,system-ui,sans-serif;color:var(--hx);display:block}
+</style>
+<style>
+.take{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:10px;padding:0;list-style:none;margin:14px 0}
+.take li{background:var(--pan);border-radius:12px;padding:12px 14px;font-size:16px}
+textarea{width:100%;min-height:110px;font:16px Inter,system-ui,sans-serif;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.res a{display:block;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none}.res a span{display:block;color:var(--mute);font-size:14px}
+</style>
+<style>
+.qhead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--hxd);color:#fff;border-radius:16px;padding:16px 18px;margin:12px 0}
+.qhead b{font:700 22px Inter,system-ui,sans-serif}.qhead span{color:#cfe5e6;font-size:15px}
+.q{border:2px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
+.q legend{font:600 17px Inter,system-ui,sans-serif;padding:0 6px}
+.q label{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;cursor:pointer}
+.q label:has(input:checked){border-color:var(--hx);background:var(--pan)}
+.q input{width:20px;height:20px;margin-top:3px;accent-color:var(--hx);flex:none}
+.q details{margin-top:8px}.q summary{cursor:pointer;color:var(--hx);font-weight:700}
+.q.good{border-color:var(--ok)}.q.badq{border-color:var(--no)}
+.q .exp{background:var(--pan);border-radius:10px;padding:10px 14px;margin-top:10px;font-size:16px}
+.res-ok{color:var(--ok)}.res-no{color:var(--no)}
+.lock{background:var(--nos);border-radius:16px;padding:18px}
+</style>
+<style>
+.cert{border:3px solid var(--hx);border-radius:20px;padding:clamp(20px,4vw,40px);text-align:center;background:linear-gradient(var(--bg),var(--pan));margin:16px 0}
+.cert h2{color:var(--hx)}.cert .nm{font:700 clamp(26px,4vw,38px) Inter,system-ui,sans-serif;border-bottom:2px solid var(--line);padding-bottom:8px;margin:12px auto;max-width:20ch}
+.cert small{color:var(--mute);display:block}
+input[type=text]{font:16px Inter,system-ui,sans-serif;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:min(100%,22em)}
+</style>
+<style>
+/* ===== Module 101.03 graphics ===== */
+.hero svg text{fill:#fff;stroke:none;font:700 12px Inter,system-ui,sans-serif}
+.key p b{display:inline;font-size:inherit;letter-spacing:0;text-transform:none;color:inherit}
+.box{background:var(--pan);border-radius:16px;padding:16px;margin:18px 0}
+.box h3{margin:0 0 4px}.box>p.src{margin:2px 0 8px}
+.readout{background:var(--bg);border-radius:12px;padding:10px 12px;min-height:5em;font-size:15px;margin-top:8px}
+.lbl{display:block;font:600 14px Inter,system-ui,sans-serif;margin:10px 0 4px}
+.svgbox{width:100%;height:auto;display:block;background:var(--bg);border-radius:12px}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.hbars{display:grid;gap:8px;margin:10px 0}.hbars div{display:grid;grid-template-columns:10.5em minmax(0,1fr) 3.8em;gap:10px;align-items:center;font-size:15px}
+.hbars s{display:block;height:22px;border-radius:6px;background:var(--hx);transform-origin:left}.hbars em{font-style:normal;font-weight:700;text-align:right}
+.hbars i{font-style:italic}
+.paged .lesson.on .hbars s{animation:grow 1s cubic-bezier(.2,.7,.3,1) both}
+/* experiment results tables */
+.rtab td.res{font-weight:700}.rtab tr.new td{animation:popin .5s ease-out both}
+.rtab td.dead{color:var(--no)}.rtab td.alive{color:var(--ok)}
+.tubes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}
+.tubes button{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:8px 4px;font:600 13px/1.25 Inter,system-ui,sans-serif;min-height:0}
+.tubes button svg{width:34px;height:52px}
+.tubes button.pick{border-color:var(--hx);box-shadow:0 0 0 3px var(--hx) inset}
+.tubes button.done::after{content:"✓ tested";font-size:11px;color:var(--ok)}
+/* Hershey-Chase */
+.label2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
+.label2 button{background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:10px;text-align:left;font:600 15px Inter,system-ui,sans-serif}
+.label2 button small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.label2 button.pick{border-color:var(--hx);box-shadow:0 0 0 3px var(--hx) inset}
+.steps5{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.steps5 button{font:600 14px Inter,system-ui,sans-serif;padding:6px 10px;min-height:40px}
+.steps5 button.donestep{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.meter2{display:grid;gap:6px;margin-top:8px}
+.meter2 div{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.2em;gap:8px;align-items:center;font-size:14px}
+.meter2 s{display:block;height:18px;border-radius:5px;transition:width .8s cubic-bezier(.2,.7,.3,1)}
+.meter2 em{font-style:normal;font-weight:700;text-align:right}
+.lS{background:#d98a1c}.lP{background:#2d6db5}
+.fly{animation:fly 1.2s ease-in-out both}@keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r))}}
+/* Chargaff */
+.stack4{display:flex;height:46px;border-radius:10px;overflow:hidden;margin:10px 0 4px}
+.stack4 span{display:grid;place-items:center;color:#fff;font:800 15px Inter,system-ui,sans-serif;white-space:nowrap;overflow:hidden;transition:width .25s}
+.big4n{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px;text-align:center}
+.big4n div{background:var(--bg);border-radius:12px;padding:8px}.big4n b{display:block;font:800 26px/1.1 Inter,system-ui,sans-serif}
+.chg input[type=range]{width:100%;accent-color:#d98a1c}
+.ask{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.ask input{width:6.5em;font:700 18px Inter,system-ui,sans-serif;padding:6px 8px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+/* helix */
+.hx3{width:100%;height:auto;display:block;background:#0c5059;border-radius:14px}
+.hx3 text{font:600 18px Inter,system-ui,sans-serif}
+.fit{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:center}
+.fit .seg{margin-bottom:4px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.facts div{background:var(--pan);border-radius:12px;padding:12px;font-size:15px}
+.facts b{display:block;font:800 24px/1.1 Inter,system-ui,sans-serif;color:var(--eo)}
+/* strand writer */
+#swgrid{overflow-x:auto;padding:4px 0}
+.sw .rowx{display:flex;gap:4px;align-items:center;margin:4px 0;font:700 20px "IBM Plex Mono",ui-monospace,monospace}
+.sw .rowx>span.end{width:2.4em;text-align:center;font-size:15px;color:var(--mute)}
+.sw .cell{width:1.9em;height:1.9em;display:grid;place-items:center;border-radius:8px;color:#fff;flex:0 0 auto}
+.sw .cell.empty{background:var(--bg);border:2px dashed var(--line);color:var(--ink)}
+.sw .cell.cur{border-color:var(--hx);border-style:solid;box-shadow:0 0 0 3px var(--hx)}
+.sw .cell.badc{box-shadow:0 0 0 3px var(--no)}
+.sw .bars{display:flex;gap:4px;margin-left:2.4em;padding-left:4px}.sw .bars i{width:1.9em;text-align:center;font-style:normal;color:var(--mute);font-size:14px;flex:0 0 auto}
+.ntb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.ntb button{min-width:54px;font-size:18px}
+.seqout{font:700 clamp(18px,3vw,24px) "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.06em;margin:8px 0 4px;word-break:break-all}
+.combo{font:800 clamp(26px,5vw,40px)/1.1 Inter,system-ui,sans-serif;color:var(--eo);word-break:break-all}
+.combo-box input{width:100%;accent-color:#c4703f}
+/* STR matching */
+.prof{width:100%;border-collapse:collapse;font-size:15px}
+.prof th,.prof td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:center}
+.prof th:first-child,.prof td:first-child{text-align:left}
+.prof td b{display:inline-block;min-width:1.8em;border-radius:6px;padding:1px 4px}
+.prof td{white-space:nowrap}
+.prof td b.m{background:#f6d5b3;color:#5a2d0c}.prof td b.f{background:#c8dcf3;color:#0f2d55}
+.fams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.fams button{background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:8px;font:600 15px Inter,system-ui,sans-serif}
+.fams button.pick{border-color:var(--hx);box-shadow:0 0 0 3px var(--hx) inset}
+.ok1{color:var(--ok);font-weight:800}.no1{color:var(--no);font-weight:800}
+.repeat{font:700 16px "IBM Plex Mono",ui-monospace,monospace;word-break:break-all;line-height:1.9}
+.repeat span{border-radius:5px;padding:2px 3px;margin-right:2px;color:#fff;background:#3f9ea0}
+.repeat span:nth-child(even){background:#2d6db5}
+.t-n{background:#8e3b5e}
+.jig{animation:jig 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes jig{50%{transform:translate(2px,-2px) rotate(4deg)}}
+.ph{opacity:0;animation:fadeup .5s ease-out forwards}.ph2{animation-delay:.7s}.ph3{animation-delay:1.4s}
+@keyframes fadeup{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.svgbox text{font:600 16px Inter,system-ui,sans-serif}
+@media(max-width:760px){.two,.fit{grid-template-columns:1fr}.facts{grid-template-columns:1fr}}
+@media(max-width:560px){.prof{font-size:14px}.prof th,.prof td{padding:6px 4px}.prof td b{min-width:1.5em;padding:1px 2px}.sw .rowx{font-size:17px}.sw .cell,.sw .bars i{width:1.55em;height:1.55em}.sw .rowx>span.end{width:1.8em;font-size:13px}.sw .bars{margin-left:1.8em}.tubes{grid-template-columns:repeat(2,minmax(0,1fr))}.fams{grid-template-columns:1fr}.big4n b{font-size:21px}.hbars div{grid-template-columns:7.6em minmax(0,1fr) 3.4em;font-size:14px}.label2{grid-template-columns:1fr}}
+</style>
+
+<header class="top">
+  <div><a class="syl" href="mbio-syllabus.html">← Syllabus</a> <b>MBIO 101 · Module 101.03</b> <span class="sub">Foundations of Molecular Biology</span></div>
+  <div class="meter" aria-label="Module progress"><i><s id="bar"></s></i><span id="ptext">0 of 8 lessons</span></div>
+  <button type="button" class="bnt" id="bnt" aria-pressed="false" title="Show Bangla meanings">বাংলা</button>
+  <button type="button" data-go="quiz">Quiz</button>
+</header>
+
+<div class="shell">
+<nav class="rail" id="rail" aria-label="Lessons"></nav>
+<main id="main">
+
+<!-- ============ START ============ -->
+<section class="lesson" id="start" data-t="Start here">
+  <div class="hero">
+    <div class="kick" style="color:var(--hi)">Module 101.03 · about 90 minutes</div>
+    <h1>DNA: Structure and Evidence</h1>
+    <p>Today everyone knows that genes are made of DNA. In 1940, most scientists would have bet on protein. In this module you will repeat, on screen, the experiments that changed their minds. Then you will build the double helix and write a DNA strand yourself.</p>
+    <div class="zoom" aria-label="Four steps in the story: mice in 1928, test tubes in 1944, viruses in 1952, and the double helix in 1953">
+      <figure style="--n:0"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="pulse"><ellipse cx="50" cy="60" rx="24" ry="15" fill="#ffffff"/><circle cx="74" cy="50" r="11" fill="#ffffff"/><circle cx="72" cy="38" r="6" fill="#f2a65e"/><circle cx="79" cy="49" r="2" fill="#0c5059"/></g><path d="M27 62C14 64 12 76 22 80" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/><text x="50" y="92" text-anchor="middle">R + S</text></svg><figcaption>1928<small>Griffith's mice</small></figcaption></figure>
+      <figure style="--n:1"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M36 8H64M40 8V78a10 10 0 0 0 20 0V8" fill="none" stroke="#fff" stroke-width="4"/><path d="M42 46H58V78a8 8 0 0 1-16 0Z" fill="#7cc6c4"/><g class="spin"><path d="M46 52c8 6-8 12 0 18s-8 10 0 14" fill="none" stroke="#f2a65e" stroke-width="2.5"/></g></svg><figcaption>1944<small>Avery's test tubes</small></figcaption></figure>
+      <figure style="--n:2"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="blink"><path d="M50 10L64 18V34L50 42 36 34V18Z" fill="#f2a65e"/><path d="M44 22c6 4-6 8 0 12" fill="none" stroke="#2d6db5" stroke-width="3"/></g><path d="M50 42V66" stroke="#fff" stroke-width="5"/><path d="M50 66L36 80M50 66L64 80M50 66L50 82" stroke="#fff" stroke-width="3"/><rect x="18" y="82" width="64" height="12" rx="6" fill="#7cc6c4"/></svg><figcaption>1952<small>Virus DNA goes in</small></figcaption></figure>
+      <figure style="--n:3"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="glow"><path d="M56.3 8.0 L51.8 9.8 L47.2 11.5 L42.7 13.2 L38.4 15.0 L34.4 16.8 L30.8 18.5 L27.8 20.2 L25.3 22.0 L23.5 23.8 L22.4 25.5 L22.0 27.2 L22.4 29.0 L23.5 30.8 L25.3 32.5 L27.8 34.2 L30.9 36.0 L34.5 37.8 L38.5 39.5 L42.8 41.2 L47.3 43.0 L51.9 44.8 L56.4 46.5 L60.7 48.2 L64.8 50.0 L68.5 51.8 L71.7 53.5 L74.3 55.2 L76.2 57.0 L77.5 58.8 L78.0 60.5 L77.8 62.2 L76.8 64.0 L75.1 65.8 L72.7 67.5 L69.8 69.2 L66.3 71.0 L62.4 72.8 L58.1 74.5 L53.6 76.2 L49.1 78.0 L44.5 79.8 L40.1 81.5 L36.0 83.2 L32.2 85.0 L28.9 86.8 L26.2 88.5 L24.1 90.2 L22.7 92.0" fill="none" stroke="#7cc6c4" stroke-width="5" stroke-linecap="round"/></g><g stroke="#fff" stroke-width="3"><path d="M45.7 13.2H68.8 M28.3 22.0H74.7 M26.5 30.8H63.1 M29.1 48.2H57.7 M26.0 57.0H73.2 M40.0 65.8H72.1 M39.0 83.2H72.6"/></g><path d="M60.9 8.0 L65.0 9.8 L68.6 11.5 L71.8 13.2 L74.4 15.0 L76.3 16.8 L77.5 18.5 L78.0 20.2 L77.7 22.0 L76.7 23.8 L75.0 25.5 L72.6 27.2 L69.7 29.0 L66.1 30.8 L62.2 32.5 L57.9 34.2 L53.5 36.0 L48.9 37.8 L44.3 39.5 L39.9 41.2 L35.8 43.0 L32.1 44.8 L28.8 46.5 L26.1 48.2 L24.1 50.0 L22.7 51.8 L22.0 53.5 L22.2 55.2 L23.0 57.0 L24.6 58.8 L26.8 60.5 L29.7 62.2 L33.1 64.0 L37.0 65.8 L41.2 67.5 L45.6 69.2 L50.2 71.0 L54.8 72.8 L59.2 74.5 L63.4 76.2 L67.2 78.0 L70.6 79.8 L73.4 81.5 L75.6 83.2 L77.1 85.0 L77.9 86.8 L77.9 88.5 L77.2 90.2 L75.8 92.0" fill="none" stroke="#f2a65e" stroke-width="5" stroke-linecap="round"/></svg><figcaption>1953<small>The double helix</small></figcaption></figure>
+    </div>
+  </div>
+
+  <h2>By the end you can</h2>
+  <div class="goals">
+    <div class="goal"><b>1</b>Explain how Griffith, Avery–MacLeod–McCarty and Hershey–Chase showed that DNA is the genetic material.</div>
+    <div class="goal"><b>2</b>Write the complementary, antiparallel partner of any DNA strand.</div>
+    <div class="goal"><b>3</b>Use Chargaff's rules to calculate the base composition of DNA.</div>
+  </div>
+  <div class="story"><b>A question to keep in mind.</b> Your younger cousin asks two questions. "How did anyone find out that genes are made of DNA? You can't see a gene." And: "How can a lab tell who a person is from a tooth or a bone?" By the end of this module you can answer both. You will write your answer to the first one in Lesson 8. <small>(Example scenario.)</small></div>
+  <h3>The story at a glance</h3>
+  <ol class="tl">
+    <li><b>1860s</b>Miescher first isolates DNA ("nuclein") from white blood cells.</li>
+    <li><b>1928</b>Griffith: something from dead bacteria changes living ones.</li>
+    <li><b>1944</b>Avery, MacLeod and McCarty: that something is DNA.</li>
+    <li><b>1950</b>Chargaff: A = T and G = C.</li>
+    <li><b>1952</b>Hershey and Chase: virus DNA, not protein, enters the cell.</li>
+    <li class="bd"><b>1953</b>The double helix: Franklin and Gosling's X-ray data, Watson and Crick's model.</li>
+  </ol>
+  <h3>How this module works</h3>
+  <ul class="steps"><li>8 short lessons</li><li>Run the famous experiments yourself</li><li>Fun facts</li><li>Quick check in every lesson</li><li>Earn a ★ for each check you get right</li><li>Graded quiz: 10 questions, pass at 80%</li><li>Tap a dotted word for its meaning</li><li>Bangla speaker? Tap <b class="bn">বাংলা</b> at the top</li></ul>
+  <h3>How to read each lesson</h3>
+  <p>Every lesson is written so you can learn by reading alone. Look out for these boxes:</p>
+  <div class="legendbox"><div><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#0c5059"/><path d="M13 21a5 5 0 0 1 0-7l3-3a5 5 0 0 1 7 7l-1.5 1.5M27 19a5 5 0 0 1 0 7l-3 3a5 5 0 0 1-7-7l1.5-1.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg><span><b>Think of it like…</b> a real-life comparison</span></div><div><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#e8a33d"/><path d="M20 9l3.3 6.8 7.5 1.1-5.4 5.3 1.3 7.4L20 26.1l-6.7 3.5 1.3-7.4-5.4-5.3 7.5-1.1z" fill="#fff"/></svg><span><b>Remember it</b> a short memory trick</span></div><div><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#b23b3b"/><path d="M20 10v13" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="20" cy="29" r="2.2" fill="#fff"/></svg><span><b>Common mistake</b> what many students get wrong</span></div></div>
+  <p>From Module 101.02 you will need two ideas: a nucleotide is base + sugar + phosphate, and every DNA strand has a 5′ end and a 3′ end. If these feel new, have a quick look back first.</p>
+  <p>Your progress is saved in this browser, so you can stop and come back.</p>
+  <p class="src" style="margin-top:18px">Course developed by <b>Rahat Alam</b></p>
+</section>
+
+<!-- ============ LESSON 1 ============ -->
+<section class="lesson" id="griffith" data-t="Griffith's mice (1928)">
+  <div class="kick">Lesson 1</div>
+  <h2>Griffith's mice (1928)</h2>
+  <div class="key"><b>Key idea</b><p>Something from dead, harmful bacteria turned living, harmless bacteria into harmful ones, and their offspring stayed harmful. Griffith had found <b>transformation</b>. Nobody yet knew what the "something" was made of.</p></div>
+  <h3>The big question: what are genes made of?</h3>
+  <p>By the 1920s, biologists knew that genes exist and sit on chromosomes (Module 101.01). Chromosomes contain two main kinds of molecule: <b>protein</b> and <b>DNA</b>. So which one carries the genes?</p>
+  <p>Most scientists bet on protein. Proteins are built from 20 different amino acids, so they come in a huge variety, like a 20-letter alphabet. DNA has only four kinds of nucleotide, and many chemists thought it was a dull, repeating chain, too simple to hold information. They turned out to be wrong, and the next four lessons show how we know.</p>
+  <h3>Two forms of one bacterium</h3>
+  <p>Frederick Griffith, a British bacteriologist, studied <i>Streptococcus pneumoniae</i>, the bacterium that causes pneumonia (often called <span class="chip" data-term="Pneumococcus">pneumococcus</span>). It comes in two forms:</p>
+  <div class="split">
+    <div><b class="n">S</b><b>Smooth</b> · each cell wears a sugar coat, the <span class="chip" data-term="Capsule">capsule</span>. On a plate its colonies look smooth and shiny. The coat hides it from the immune system, so it causes deadly pneumonia in mice.</div>
+    <div><b class="n">R</b><b>Rough</b> · no capsule. Its colonies look rough and dull. The mouse's immune system clears it, so it is harmless.</div>
+  </div>
+  <div class="box">
+    <h3>Run Griffith's experiment</h3>
+    <p class="src">Pick a tube to inject into a mouse. Watch what happens, then check the blood for living bacteria. Try all four.</p>
+    <div class="tubes" id="gtubes"></div>
+    <div class="two">
+      <svg id="gsvg" class="svgbox" viewBox="0 0 420 220" role="img" aria-label="The chosen tube is injected into a mouse. The mouse either stays healthy or dies of pneumonia, and a blood sample is grown on a plate to show which living bacteria, if any, were in the blood."></svg>
+      <div><div class="readout" id="gout" role="status">Choose a tube above.</div></div>
+    </div>
+    <div class="scroll"><table class="tbl stack rtab"><thead><tr><th>Injected</th><th>Mouse</th><th>Living bacteria in the blood</th></tr></thead><tbody id="gtab"><tr><td colspan="3" data-l="">Your results will appear here.</td></tr></tbody></table></div>
+  </div>
+  <h3>What the fourth tube means</h3>
+  <p>The heat-killed S cells were dead: on their own they did nothing (tube 3). The live R cells were harmless (tube 2). Yet together they killed the mouse, and Griffith found <b>live S bacteria</b> in its blood. Something from the dead S cells had passed into the living R cells and given them the ability to make a capsule. Their offspring kept the change, so it was a change in heredity, in their genes.</p>
+  <p>Griffith called the process <span class="chip" data-term="Transformation">transformation</span>. Later scientists called the unknown substance the <span class="chip" data-term="Transforming principle">transforming principle</span>.</p>
+  <p>There is a clever detail. In Griffith's key experiments, the R cells came from one type of pneumococcus and the dead S cells from another type. The live S bacteria he recovered had the capsule of the <i>dead</i> cells' type. So the R cells had not simply "gone back" to their old form: they had gained new information.</p>
+  <div class="ana"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#0c5059"/><path d="M13 21a5 5 0 0 1 0-7l3-3a5 5 0 0 1 7 7l-1.5 1.5M27 19a5 5 0 0 1 0 7l-3 3a5 5 0 0 1-7-7l1.5-1.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg><div><b>Think of it like…</b><h4>A recipe page that survives a fire</h4><p>A famous bakery burns down, but one page of its secret recipe book survives in the ashes. A small bakery next door picks up the page and starts baking the famous cake. Its apprentices learn the recipe too, so the cake keeps being made. The dead S cells are the burned bakery, the page is the transforming principle, and the live R cells are the small bakery.</p><p class="lim"><b>Where the analogy breaks:</b> bacteria do not read. The "page" is a piece of DNA that the cell takes in and joins into its own DNA, where it is copied every time the cell divides.</p></div></div>
+  <div class="mem"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#e8a33d"/><path d="M20 9l3.3 6.8 7.5 1.1-5.4 5.3 1.3 7.4L20 26.1l-6.7 3.5 1.3-7.4-5.4-5.3 7.5-1.1z" fill="#fff"/></svg><div><b>Remember it</b><p><b>S = Smooth = Sugar coat = Sickens the mouse.</b> <b>R = Rough = Removed by the immune system.</b></p></div></div>
+  <div class="oops"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#b23b3b"/><path d="M20 10v13" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="20" cy="29" r="2.2" fill="#fff"/></svg><div><b>Common mistake</b><p>"Heat brought the dead S cells back to life." No. The dead cells stayed dead. The <i>living R cells</i> changed, by taking in a substance from the dead ones.</p></div></div>
+  <div class="fun"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="17" r="11" fill="#f2a65e"/><path d="M15 27h10v5a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3z" fill="#0c5059"/><path d="M16 17l4 5 4-5" fill="none" stroke="#fff" stroke-width="2"/></svg><div><b>Did you know?</b><p>Pneumococcus still picks up DNA from its surroundings today. This natural transformation is one way the bacterium can gain new genes, including some that help it resist antibiotics.</p></div></div>
+  <div class="check" data-check="c1"></div>
+  <div class="refs" data-refs="griffith"></div>
+</section>
+
+<!-- ============ LESSON 2 ============ -->
+<section class="lesson" id="avery" data-t="Avery's test tubes (1944)">
+  <div class="kick">Lesson 2</div>
+  <h2>Avery's test tubes (1944)</h2>
+  <div class="key"><b>Key idea</b><p>Oswald Avery, Colin MacLeod and Maclyn McCarty purified the transforming principle, then destroyed one type of molecule at a time with enzymes. Destroying protein or RNA changed nothing. Destroying DNA stopped transformation.</p></div>
+  <h3>From mice to test tubes</h3>
+  <p>Mice are slow and give messy results. At the Rockefeller Institute in New York, Avery's team made transformation work <span class="chip" data-term="In vitro">in vitro</span>, in a test tube:</p>
+  <ol class="steplist"><li><span>Kill S cells with heat and break them open to make an <b>extract</b>.</span></li><li><span>Add the extract to growing R cells.</span></li><li><span>Spread the cells on a plate and look for smooth, shiny S colonies.</span></li></ol>
+  <p>In their paper, R cells that came from type II pneumococcus became type III S cells. Over years they purified the active substance. It behaved chemically like DNA, and they could find no protein in it. To make the case, they then used enzymes, each of which destroys only one kind of molecule.</p>
+  <div class="box">
+    <h3>Destroy one suspect at a time</h3>
+    <p class="src">Treat the extract with one enzyme, add it to R cells and grow them overnight. Test all four.</p>
+    <span class="lbl">1. Treat the S-cell extract with:</span>
+    <div class="seg" id="aenz"></div>
+    <div class="btnrow"><button type="button" id="arun">2. Add to R cells and grow overnight</button></div>
+    <div class="two">
+      <svg id="asvg" class="svgbox" viewBox="0 0 420 220" role="img" aria-label="A culture plate after overnight growth. Small rough R colonies grow in every case. Large shiny S colonies appear only if the transforming principle was not destroyed."></svg>
+      <div class="readout" id="aout" role="status">Pick an enzyme, then press 2.</div>
+    </div>
+    <div class="scroll"><table class="tbl stack rtab"><thead><tr><th>Extract treated with</th><th>What it destroys</th><th>S colonies?</th></tr></thead><tbody id="atab"><tr><td colspan="3" data-l="">Your results will appear here.</td></tr></tbody></table></div>
+  </div>
+  <p>The real results matched your screen. Trypsin and chymotrypsin (two enzymes that cut <span class="chip" data-term="Protease">proteins</span>) and <span class="chip" data-term="RNase">ribonuclease</span> had no effect on the activity. Enzyme preparations that break down DNA destroyed it. If cutting X stops the effect, X is needed for the effect, and the one molecule that was needed was DNA.</p>
+  <div class="ana"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#0c5059"/><path d="M13 21a5 5 0 0 1 0-7l3-3a5 5 0 0 1 7 7l-1.5 1.5M27 19a5 5 0 0 1 0 7l-3 3a5 5 0 0 1-7-7l1.5-1.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg><div><b>Think of it like…</b><h4>A detective with three suspects</h4><p>A painting has been stolen and three suspects were in the house: Protein, RNA and DNA. The detective locks up one suspect at a time and watches whether the thefts continue. Lock up Protein: still stolen. Lock up RNA: still stolen. Lock up DNA: the thefts stop. DNA did it.</p><p class="lim"><b>Where the analogy breaks:</b> an enzyme may not destroy every molecule, and an extract can be impure. Avery's team also had to show that their DNA was very pure, which is why they combined several kinds of tests.</p></div></div>
+  <h3>Why not everyone was convinced</h3>
+  <p>The result was strong, but some scientists still asked: "What if a tiny trace of protein, too small to detect, is hiding in the DNA and doing the real work?" And many still believed DNA was too simple to carry genes. Two more pieces of evidence settled it: Chargaff's measurements (Lesson 4) showed DNA is not a dull repeat, and Hershey and Chase used a completely different system (Lesson 3).</p>
+  <div class="mem"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#e8a33d"/><path d="M20 9l3.3 6.8 7.5 1.1-5.4 5.3 1.3 7.4L20 26.1l-6.7 3.5 1.3-7.4-5.4-5.3 7.5-1.1z" fill="#fff"/></svg><div><b>Remember it</b><p><b>"Break the DNA, break the change."</b> Protease and RNase: still transforms. DNase: no transformation.</p></div></div>
+  <div class="oops"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#b23b3b"/><path d="M20 10v13" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="20" cy="29" r="2.2" fill="#fff"/></svg><div><b>Common mistake</b><p>"Avery injected mice with DNA." No. The 1944 work was done in test tubes and on plates. Griffith used mice; Avery's team used the test tube to make the experiment cleaner.</p></div></div>
+  <div class="fun"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="17" r="11" fill="#f2a65e"/><path d="M15 27h10v5a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3z" fill="#0c5059"/><path d="M16 17l4 5 4-5" fill="none" stroke="#fff" stroke-width="2"/></svg><div><b>Did you know?</b><p>Transformation is now an everyday lab tool. When scientists put a gene into <i>E. coli</i> to make insulin or another protein, they make the bacteria take in DNA, the same process Griffith saw in 1928. You will meet it again in Module 201.12.</p></div></div>
+  <div class="check" data-check="c2"></div>
+  <div class="refs" data-refs="avery"></div>
+</section>
+<!-- ============ LESSON 3 ============ -->
+<section class="lesson" id="hershey" data-t="The blender experiment (1952)">
+  <div class="kick">Lesson 3</div>
+  <h2>The blender experiment (1952)</h2>
+  <div class="key"><b>Key idea</b><p>Alfred Hershey and Martha Chase marked a virus's protein with radioactive sulfur and its DNA with radioactive phosphorus. Only the DNA went into the bacteria, and only the DNA was passed on to the new viruses.</p></div>
+  <h3>A virus made of just two things</h3>
+  <p>A <span class="chip" data-term="Bacteriophage">bacteriophage</span> (phage for short) is a virus that infects bacteria. Hershey and Chase, at Cold Spring Harbor Laboratory in New York, used phage T2, which infects <i>E. coli</i>. T2 is little more than a <b>protein coat</b> with <b>DNA</b> packed inside: the same two candidates as before. The phage sticks to the outside of a cell, and soon the cell starts making new phages. So some part of the phage must get inside and give the orders. Which part?</p>
+  <h3>The trick: two different labels</h3>
+  <div class="split">
+    <div><b class="n" style="color:#d98a1c">³⁵S</b><b>Radioactive sulfur</b> · proteins contain sulfur (in the amino acids cysteine and methionine). DNA has none. So ³⁵S marks only the <b>protein coat</b>.</div>
+    <div><b class="n" style="color:#2d6db5">³²P</b><b>Radioactive phosphorus</b> · DNA is full of phosphorus, one in every nucleotide. T2's proteins carry almost none. So ³²P marks the <b>DNA</b>.</div>
+  </div>
+  <p>Both labels give off radiation that a counter can measure, so you can follow each one like a GPS tag. (These are <span class="chip" data-term="Radioactive label">radioactive labels</span>; today many labs use safer fluorescent tags.)</p>
+  <div class="box">
+    <h3>Run the blender experiment</h3>
+    <p class="src">Pick a label, then press the steps in order. Do it once with each label.</p>
+    <div class="label2" id="hlab"></div>
+    <div class="steps5" id="hsteps"></div>
+    <div class="two">
+      <svg id="hsvg" class="svgbox" viewBox="0 0 440 250" role="img" aria-label="A tube showing phages and E. coli cells through the steps: infection, blending, centrifuging into a pellet of cells and a liquid with empty coats, and measuring where the radioactive label ended up."></svg>
+      <div><div class="readout" id="hout" role="status">Pick ³⁵S or ³²P first.</div><div class="meter2" id="hmeter"></div></div>
+    </div>
+    <div class="scroll" id="hwrap" hidden><table class="tbl stack rtab"><thead><tr><th>Label</th><th>Marks</th><th>Left in the liquid after blending</th><th>Passed to new phages</th></tr></thead><tbody id="htab"></tbody></table></div>
+    <p class="src">Numbers from Hershey and Chase (1952): the blender removed 75% of the phage sulfur but only 15% of the phosphorus. New phages carried less than 1% of the parents' sulfur, but 30% or more of their phosphorus.</p>
+  </div>
+  <h3>Reading the result</h3>
+  <ul class="take"><li><b>Protein stayed outside.</b> Most ³⁵S was shaken off and ended up in the liquid with the empty coats.</li><li><b>DNA went inside.</b> Most ³²P stayed with the cells in the pellet.</li><li><b>DNA was inherited.</b> The new phages carried parental ³²P, but almost no parental ³⁵S.</li></ul>
+  <p>So the part of the virus that enters the cell and is passed to the next generation is DNA. Together with Avery's work, this convinced most biologists that genes are made of DNA.</p>
+  <div class="note"><b>Why not 100% and 0%?</b> Real data are never perfect. About a quarter of the ³⁵S stayed in the pellet. Hershey and Chase showed that this was mostly empty coats still stuck to the outside of the cells: at least 80% of the sulfur-containing protein never entered the cell. And a little ³²P (15%) came from phages that never injected their DNA. A good scientist explains the leftovers, not just the headline.</div>
+  <div class="ana"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#0c5059"/><path d="M13 21a5 5 0 0 1 0-7l3-3a5 5 0 0 1 7 7l-1.5 1.5M27 19a5 5 0 0 1 0 7l-3 3a5 5 0 0 1-7-7l1.5-1.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg><div><b>Think of it like…</b><h4>A syringe and its medicine</h4><p>The phage works like a syringe. It pushes the "medicine" (its DNA) into the cell, and the empty syringe (the protein coat) stays outside. Shake the cells hard and the empty syringes fall off, but the medicine is already inside.</p><p class="lim"><b>Where the analogy breaks:</b> a syringe is pushed by a hand. A T2 phage has no hand: its tail is a tiny machine that contracts by itself and pierces the cell wall.</p></div></div>
+  <div class="mem"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#e8a33d"/><path d="M20 9l3.3 6.8 7.5 1.1-5.4 5.3 1.3 7.4L20 26.1l-6.7 3.5 1.3-7.4-5.4-5.3 7.5-1.1z" fill="#fff"/></svg><div><b>Remember it</b><p><b>S for Shell, P for Program.</b> ³⁵S labels the protein shell; ³²P labels the DNA program.</p></div></div>
+  <div class="oops"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#b23b3b"/><path d="M20 10v13" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="20" cy="29" r="2.2" fill="#fff"/></svg><div><b>Common mistake</b><p>"³⁵S labels the DNA." No. DNA contains no sulfur at all. If you remember which atoms are in DNA (C, H, O, N, P), you will never mix the labels up.</p></div></div>
+  <div class="fun"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="17" r="11" fill="#f2a65e"/><path d="M15 27h10v5a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3z" fill="#0c5059"/><path d="M16 17l4 5 4-5" fill="none" stroke="#fff" stroke-width="2"/></svg><div><b>Did you know?</b><p>The "blender" was a real kitchen blender, a Waring Blendor. Alfred Hershey shared the 1969 Nobel Prize in Physiology or Medicine. Martha Chase, his research assistant who did the experiments with him, did not.</p></div></div>
+  <div class="check" data-check="c3"></div>
+  <div class="refs" data-refs="hershey"></div>
+</section>
+
+<!-- ============ LESSON 4 ============ -->
+<section class="lesson" id="chargaff" data-t="Chargaff's rules">
+  <div class="kick">Lesson 4</div>
+  <h2>Chargaff's rules</h2>
+  <div class="key"><b>Key idea</b><p>In double-stranded DNA, the amount of A equals T, and the amount of G equals C. But how much A + T versus G + C a genome has differs from species to species.</p></div>
+  <h3>Counting the bases</h3>
+  <p>Around 1950, Erwin Chargaff, a biochemist at Columbia University in New York, measured the four bases in DNA from many different organisms. He found two things:</p>
+  <ul class="take"><li><b>A ≈ T and G ≈ C.</b> In every sample, the amount of adenine was close to the amount of thymine, and guanine was close to cytosine.</li><li><b>Species differ.</b> The share of A + T versus G + C changed from one species to another. So DNA is not a dull repeat of A-G-C-T: it varies, and could carry information.</li></ul>
+  <p>Chargaff could not explain <i>why</i> A matched T. The double helix (Lesson 5) answered that: every A on one strand faces a T on the other, and every G faces a C.</p>
+  <h3>The rules as equations</h3>
+  <div class="facts"><div><b>A = T</b>and G = C</div><div><b>A + G = T + C</b>purines = pyrimidines</div><div><b>A + T + G + C = 100%</b>so one number gives you all four</div></div>
+  <div class="box chg">
+    <h3>Base calculator</h3>
+    <p class="src">Drag the slider to set A. The rules fill in the rest. Or tap a real genome.</p>
+    <div class="seg" id="cgen"></div>
+    <span class="lbl" id="clab">A = 30%</span>
+    <input type="range" id="crange" min="0" max="50" step="any" value="30" aria-label="Percent adenine">
+    <div class="stack4" id="cstack" role="img" aria-label="Bar of the four bases adding to 100 percent"></div>
+    <div class="big4n" id="cnums"></div>
+    <div class="readout" id="cout" role="status"></div>
+  </div>
+  <h3>Real genomes are very different</h3>
+  <div class="hbars" id="gcbars" role="img" aria-label="GC content of four genomes: Plasmodium falciparum 19.4 percent, human 41 percent, E. coli K-12 50.8 percent, Streptomyces coelicolor 72.1 percent"></div>
+  <p class="src">GC content = G + C as a % of all bases. Malaria parasite <i>Plasmodium falciparum</i>: 19.4% (Gardner et al. 2002). Human: 41% (International Human Genome Sequencing Consortium 2001). <i>E. coli</i> K-12: 50.8% (Blattner et al. 1997). <i>Streptomyces coelicolor</i>, a soil bacterium from the group that makes many antibiotics: 72.1% (Bentley et al. 2002).</p>
+  <div class="box">
+    <h3>Your turn</h3>
+    <p id="cq">…</p>
+    <div class="ask"><input type="text" inputmode="decimal" id="cans" aria-label="Your answer in percent"> <b>%</b> <button type="button" id="ccheck">Check</button> <button type="button" class="ghost" id="cnew">New question</button></div>
+    <p class="fb" id="cfb" role="status"></p>
+  </div>
+  <div class="ana"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#0c5059"/><path d="M13 21a5 5 0 0 1 0-7l3-3a5 5 0 0 1 7 7l-1.5 1.5M27 19a5 5 0 0 1 0 7l-3 3a5 5 0 0 1-7-7l1.5-1.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg><div><b>Think of it like…</b><h4>Couples at a dance</h4><p>At a dance, every A dances only with a T, and every G only with a C. Count the dancers and you will always find as many As as Ts, and as many Gs as Cs. But one party may have mostly A–T couples and another mostly G–C couples. That is the difference between the malaria parasite and <i>Streptomyces</i>.</p><p class="lim"><b>Where the analogy breaks:</b> the couples only exist in double-stranded DNA. In a single strand (or in RNA) there are no partners, so A does not have to equal T.</p></div></div>
+  <div class="mem"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#e8a33d"/><path d="M20 9l3.3 6.8 7.5 1.1-5.4 5.3 1.3 7.4L20 26.1l-6.7 3.5 1.3-7.4-5.4-5.3 7.5-1.1z" fill="#fff"/></svg><div><b>Remember it</b><p><b>Find one, get four:</b> A = T, G = C, and each pair's share is half of its total. If GC = 40%, then G = 20% and C = 20%, and A = T = 30%.</p></div></div>
+  <div class="oops"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#b23b3b"/><path d="M20 10v13" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="20" cy="29" r="2.2" fill="#fff"/></svg><div><b>Common mistakes</b><p>1. "A = G" or "every base is 25%". No: A = T and G = C; the two pairs can be very different. 2. Forgetting to halve: if GC is 40%, G is 20%, not 40%. 3. Using the rules on RNA or single-stranded DNA, where they do not apply.</p></div></div>
+  <div class="fun"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="17" r="11" fill="#f2a65e"/><path d="M15 27h10v5a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3z" fill="#0c5059"/><path d="M16 17l4 5 4-5" fill="none" stroke="#fff" stroke-width="2"/></svg><div><b>Did you know?</b><p>G–C pairs hold together a little more strongly than A–T pairs (you will see why in Lesson 5). That is one reason GC-rich DNA needs more heat to separate its strands, which you saw with the melting slider in Module 101.02.</p></div></div>
+  <div class="check" data-check="c4"></div>
+  <div class="refs" data-refs="chargaff"></div>
+</section>
+
+<!-- ============ LESSON 5 ============ -->
+<section class="lesson" id="helix" data-t="The double helix (1953)">
+  <div class="kick">Lesson 5</div>
+  <h2>The double helix (1953)</h2>
+  <div class="key"><b>Key idea</b><p>DNA is two strands wound around each other into a right-handed double helix. The sugar–phosphate backbones run along the outside; the bases pair up on the inside, A with T and G with C. The two strands run in opposite directions.</p></div>
+  <h3>The X-ray evidence</h3>
+  <p>You cannot see a DNA molecule with a normal microscope, but you can shine X-rays through a fibre of DNA. The X-rays scatter and make a pattern of spots on film (<span class="chip" data-term="X-ray diffraction">X-ray diffraction</span>). At King's College London, <b>Rosalind Franklin</b> and her student <b>Raymond Gosling</b> took very sharp photographs of this kind. Their most famous one, "Photo 51", shows a large X-shaped pattern, the signature of a helix. The spacing of the spots gave key distances: a repeat every 3.4 Å along the fibre, and a full turn every 34 Å.</p>
+  <p>In Cambridge, <b>James Watson</b> and <b>Francis Crick</b> combined these X-ray numbers, Chargaff's ratios and the chemistry of the bases to build a model. They published it on 25 April 1953 in <i>Nature</i>, in a paper about one page long, next to papers from Franklin and Gosling and from Maurice Wilkins's group.</p>
+  <div class="note"><b>Credit where it is due.</b> Franklin's data were shown to Watson and Crick without her knowledge. Watson, Crick and Wilkins won the Nobel Prize in 1962. Franklin had died of cancer in 1958, and the Nobel Prize is not given after death. Today her central role in the discovery is widely recognised.</div>
+  <div class="box">
+    <h3>Spin the double helix</h3>
+    <p class="src">Two turns of B-DNA, the usual form in cells. Orange pairs are A–T, teal pairs are G–C.</p>
+    <svg id="hx" class="hx3" viewBox="0 0 640 260" role="img" aria-label="An animated DNA double helix lying on its side. Two backbones twist around each other, joined by coloured base-pair rungs, with a wide major groove and a narrow minor groove."></svg>
+    <div class="btnrow"><button type="button" id="hxplay">Pause</button><button type="button" class="ghost" id="hxlab" aria-pressed="false">Show labels</button><span class="seg" id="hxturn"></span></div>
+  </div>
+  <h3>The numbers to know</h3>
+  <div class="facts"><div><b>about 2 nm</b>wide. The phosphates sit 1 nm (10 Å) from the centre line.</div><div><b>0.34 nm</b>(3.4 Å) between neighbouring base pairs.</div><div><b>10 bp per turn</b>in the fibre model (34 Å). In water, about 10.4 base pairs per turn.</div></div>
+  <p>1 nm (nanometre) is one millionth of a millimetre, and 1 Å (ångström) is a tenth of a nanometre. Because the bases sit a fixed 0.34 nm apart, you can work out a DNA molecule's length from its number of base pairs. The <i>E. coli</i> genome, about 4.6 million base pairs, is about 4,600,000 × 0.34 nm ≈ 1.6 mm long, packed into a cell only a few thousandths of a millimetre long (Module 101.05 shows how).</p>
+  <ul class="take"><li><b>Backbones outside, bases inside.</b> The charged phosphates face the water; the flat bases stack in the middle, away from it.</li><li><b>Antiparallel.</b> One strand runs 5′→3′ upward, the other 5′→3′ downward.</li><li><b>Grooves.</b> Because the two backbones are not exactly opposite each other, the twist leaves a wide <b>major groove</b> and a narrow <b>minor groove</b>. Proteins that read DNA often reach the bases through these grooves.</li></ul>
+  <div class="box fit">
+    <div>
+      <h3>Does this pair fit?</h3>
+      <p class="src">The two backbones are a fixed distance apart. Pick a base for each strand.</p>
+      <span class="lbl">Strand 1</span><div class="seg" id="fl"></div>
+      <span class="lbl">Strand 2</span><div class="seg" id="fr"></div>
+      <div class="readout" id="fout" role="status"></div>
+    </div>
+    <svg id="fsvg" class="svgbox" viewBox="0 0 300 200" role="img" aria-label="Two backbone rails a fixed distance apart, with the chosen bases between them. A two-ring purine with a one-ring pyrimidine fills the gap exactly."></svg>
+  </div>
+  <p>This is the heart of the model. A <b>purine</b> (two rings: A, G) always pairs with a <b>pyrimidine</b> (one ring: T, C), so every rung has the same width. And only A–T and G–C line up their hydrogen bonds: <b>A–T has 2 hydrogen bonds, G–C has 3</b>. That is exactly why Chargaff found A = T and G = C.</p>
+  <div class="ana"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#0c5059"/><path d="M13 21a5 5 0 0 1 0-7l3-3a5 5 0 0 1 7 7l-1.5 1.5M27 19a5 5 0 0 1 0 7l-3 3a5 5 0 0 1-7-7l1.5-1.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg><div><b>Think of it like…</b><h4>A twisted rope ladder</h4><p>Take a rope ladder and twist it. The two side ropes are the sugar–phosphate backbones; each rung is a base pair. Every rung has the same length, because it is always one big piece (purine) plus one small piece (pyrimidine).</p><p class="lim"><b>Where the analogy breaks:</b> a ladder's rungs are solid. In DNA each rung is two bases held by weak hydrogen bonds, so the ladder can unzip down the middle. And the two sides of DNA run in opposite directions.</p></div></div>
+  <div class="mem"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#e8a33d"/><path d="M20 9l3.3 6.8 7.5 1.1-5.4 5.3 1.3 7.4L20 26.1l-6.7 3.5 1.3-7.4-5.4-5.3 7.5-1.1z" fill="#fff"/></svg><div><b>Remember it</b><p><b>Big + small = same width</b> (purine + pyrimidine). <b>A–T: 2 bonds, G–C: 3 bonds.</b> <b>0.34 nm per step, about 10 steps per turn.</b></p></div></div>
+  <div class="oops"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#b23b3b"/><path d="M20 10v13" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="20" cy="29" r="2.2" fill="#fff"/></svg><div><b>Common mistake</b><p>"Hydrogen bonds hold the nucleotides together along one strand." No. Along one strand, nucleotides are joined by strong covalent phosphodiester bonds (Module 101.02). Hydrogen bonds join the two strands <i>to each other</i>.</p></div></div>
+  <div class="fun"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="17" r="11" fill="#f2a65e"/><path d="M15 27h10v5a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3z" fill="#0c5059"/><path d="M16 17l4 5 4-5" fill="none" stroke="#fff" stroke-width="2"/></svg><div><b>Did you know?</b><p>Watson and Crick's famous paper ends very quietly. They noted that the pairing they proposed "suggests a possible copying mechanism for the genetic material." That copying mechanism is DNA replication, Module 101.06.</p></div></div>
+  <div class="check" data-check="c5"></div>
+  <div class="refs" data-refs="helix"></div>
+</section>
+<!-- ============ LESSON 6 ============ -->
+<section class="lesson" id="pairing" data-t="Write the partner strand">
+  <div class="kick">Lesson 6</div>
+  <h2>Write the partner strand</h2>
+  <div class="key"><b>Key idea</b><p>The two strands of DNA are <b>complementary</b>: if you know one, you know the other. They are also <b>antiparallel</b>, so the partner runs the opposite way. The information is stored in the <b>order of the bases</b>.</p></div>
+  <h3>Four steps, every time</h3>
+  <ol class="steplist"><li><span>Write the strand you are given, <b>5′ → 3′</b> from left to right.</span></li><li><span>Under each base, write its partner: <b>A ↔ T</b> and <b>G ↔ C</b>.</span></li><li><span>Label the new strand's ends the other way round: it runs <b>3′ → 5′</b> from left to right (<span class="chip" data-term="Antiparallel">antiparallel</span>).</span></li><li><span>To write the partner in the standard 5′ → 3′ direction, read it <b>from right to left</b>. This is the <span class="chip" data-term="Reverse complement">reverse complement</span>.</span></li></ol>
+  <div class="box sw">
+    <h3>Your turn: build the partner</h3>
+    <p class="src">Tap the bases to fill the bottom strand from left to right, then press Check.</p>
+    <div id="swgrid"></div>
+    <div class="ntb" id="swkeys"></div>
+    <div class="btnrow"><button type="button" id="swcheck">Check</button><button type="button" class="ghost" id="swnew">New strand</button><button type="button" class="ghost" id="swfam">Load a famous one</button></div>
+    <div class="readout" id="swout" role="status">Start with the first empty box.</div>
+  </div>
+  <p>Notice that the partner's 5′ end is on the right. So "the partner of 5′-ATGC-3′" written properly is <b>5′-GCAT-3′</b>, not 5′-TACG-3′. Lab software, PCR primers and gene databases all expect sequences written 5′ → 3′, so this small flip matters every day in the lab.</p>
+  <h3>Information lives in the order of the bases</h3>
+  <p>The backbone is the same along the whole molecule. What changes is the order of A, T, G and C, just as the meaning of a sentence is in the order of its letters. With 4 choices at every position, the number of possible sequences grows very fast.</p>
+  <div class="box combo-box">
+    <h3>How many different sequences?</h3>
+    <span class="lbl" id="combl">Length: 10 bases</span>
+    <input type="range" id="combr" min="1" max="40" value="10" aria-label="Sequence length in bases">
+    <div class="combo" id="combn" role="status"></div>
+    <p id="combt"></p>
+  </div>
+  <div class="ana"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#0c5059"/><path d="M13 21a5 5 0 0 1 0-7l3-3a5 5 0 0 1 7 7l-1.5 1.5M27 19a5 5 0 0 1 0 7l-3 3a5 5 0 0 1-7-7l1.5-1.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg><div><b>Think of it like…</b><h4>A photo and its negative</h4><p>From an old film negative you can print the photo, and from the photo you could make the negative again. Each one holds the full picture in a "reversed" form. In the same way, each DNA strand holds the full information needed to rebuild its partner.</p><p class="lim"><b>Where the analogy breaks:</b> a negative is not turned back-to-front. A DNA partner is complementary <i>and</i> runs in the opposite direction, so you must also reverse it.</p></div></div>
+  <div class="mem"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#e8a33d"/><path d="M20 9l3.3 6.8 7.5 1.1-5.4 5.3 1.3 7.4L20 26.1l-6.7 3.5 1.3-7.4-5.4-5.3 7.5-1.1z" fill="#fff"/></svg><div><b>Remember it</b><p><b>"Apple in the Tree, Car in the Garage"</b> (A–T, C–G). Then: <b>complement first, reverse second.</b></p></div></div>
+  <div class="oops"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#b23b3b"/><path d="M20 10v13" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="20" cy="29" r="2.2" fill="#fff"/></svg><div><b>Common mistake</b><p>Writing the complement but forgetting to reverse it. For 5′-AAGC-3′, the answer 5′-TTCG-3′ is wrong: the correct partner, written 5′ → 3′, is <b>5′-GCTT-3′</b>.</p></div></div>
+  <div class="fun"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="17" r="11" fill="#f2a65e"/><path d="M15 27h10v5a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3z" fill="#0c5059"/><path d="M16 17l4 5 4-5" fill="none" stroke="#fff" stroke-width="2"/></svg><div><b>Did you know?</b><p>Some sequences are their own reverse complement, like the word "level" read backwards. 5′-GAATTC-3′ is one: it is the spot where the enzyme EcoRI cuts DNA. One of the most famous DNA structures, solved atom by atom in 1981, is a 12-base piece, CGCGAATTCGCG, that pairs with itself in the same way. Press "Load a famous one" above to try it.</p></div></div>
+  <div class="check" data-check="c6"></div>
+  <div class="refs" data-refs="pairing"></div>
+</section>
+
+<!-- ============ LESSON 7 ============ -->
+<section class="lesson" id="bangladesh" data-t="Case study: Bangladesh">
+  <div class="kick">Lesson 7 · Case study</div>
+  <h2>Bangladesh: DNA gives names back</h2>
+  <div class="key"><b>Key idea</b><p>Apart from identical twins, everyone's DNA sequence is a little different. Forensic labs read a few highly variable places to make a <b>DNA profile</b>, then compare it with relatives. Bangladesh's national DNA lab used this to identify victims of the Rana Plaza collapse.</p></div>
+  <h3>Your DNA is yours</h3>
+  <p>The 1000 Genomes Project sequenced 2,504 people from 26 populations, including Bengali people in Bangladesh (population code BEB). A typical person's genome differed from the reference human genome at <b>4.1 to 5.0 million sites</b>. That sounds like a lot, but it is a small fraction of the roughly 3 billion bases in one copy of the genome. These small differences are what make identification possible.</p>
+  <h3>What a DNA profile reads</h3>
+  <p>Labs do not read the whole genome. They look at a set of <span class="chip" data-term="STR">short tandem repeats (STRs)</span>: places where a short piece of sequence is repeated, one copy after another. The number of repeats differs between people:</p>
+  <div class="repeat"><b>Person 1:</b> <span>GATA</span><span>GATA</span><span>GATA</span><span>GATA</span><span>GATA</span> → 5 repeats<br><b>Person 2:</b> <span>GATA</span><span>GATA</span><span>GATA</span><span>GATA</span><span>GATA</span><span>GATA</span><span>GATA</span><span>GATA</span> → 8 repeats</div>
+  <p>You have two copies of every marker, one from your mother and one from your father. So a <span class="chip" data-term="DNA profile">DNA profile</span> is a list of number pairs, one pair per marker. Bangladesh's DNA Act 2014 defines a DNA profile as the combined result from <b>at least 10 genetic markers</b>. (How labs actually measure STRs comes in Module 201.13.)</p>
+  <h3>The national lab</h3>
+  <ul class="take"><li><b>2006:</b> the National Forensic DNA Profiling Laboratory (NFDPL) opened at Dhaka Medical College Hospital, set up under the Ministry of Women and Children Affairs to support cases of violence against women and children.</li><li><b>2014:</b> the DNA Act gave DNA evidence a legal framework, with rules for collecting samples and a national DNA database.</li><li><b>Today:</b> DNA screening labs at eight medical college hospitals (including Chattogram, Rajshahi, Rangpur, Khulna, Sylhet, Barishal, Faridpur and Mymensingh) collect samples and send them to Dhaka.</li></ul>
+  <h3>Rana Plaza</h3>
+  <p>On 24 April 2013 the Rana Plaza garment factory building in Savar collapsed, killing more than 1,100 workers. Hundreds of bodies could not be recognised. The lab took bone and tooth samples from 322 unidentified bodies, and 561 reference samples from 541 searching families. By April 2014, matching the bodies' profiles with relatives' profiles had identified 200 of them, and more than 100 were still unknown.</p>
+  <p>Why so many? The lab's chief explained that many bodies had been handed to families by clothes or phones, without keeping any DNA sample, and some families never gave samples. A profile only gets a name when it can be compared with someone. The lesson for every disaster: <b>keep samples from every victim and every searching family.</b></p>
+  <div class="box">
+    <h3>Match the family</h3>
+    <p class="src">A fictional, simplified case with 4 markers. At each marker, the unknown person must have one number from the mother and one from the father. Pick the family that fits at every marker.</p>
+    <div class="fams" id="fams"></div>
+    <div class="scroll"><table class="prof" id="ptab"></table></div>
+    <div class="readout" id="pout" role="status">Pick a family.</div>
+  </div>
+  <p>A match at every marker is strong evidence, but it is still a probability. Real labs use many more markers, allow for rare mutations, and calculate how likely it is that an unrelated family would match by chance.</p>
+  <div class="ana"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#0c5059"/><path d="M13 21a5 5 0 0 1 0-7l3-3a5 5 0 0 1 7 7l-1.5 1.5M27 19a5 5 0 0 1 0 7l-3 3a5 5 0 0 1-7-7l1.5-1.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg><div><b>Think of it like…</b><h4>A family recipe with two halves</h4><p>Your profile is like a list of dishes where each dish has two spices: one from your mother's kitchen and one from your father's. To check whether a couple are your parents, you look at every dish: is one spice from her and the other from him?</p><p class="lim"><b>Where the analogy breaks:</b> a recipe can be copied by anyone. Your STR numbers can only come from your biological parents, apart from rare mutations.</p></div></div>
+  <div class="mem"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#e8a33d"/><path d="M20 9l3.3 6.8 7.5 1.1-5.4 5.3 1.3 7.4L20 26.1l-6.7 3.5 1.3-7.4-5.4-5.3 7.5-1.1z" fill="#fff"/></svg><div><b>Remember it</b><p><b>One from Ma, one from Baba,</b> at every marker.</p></div></div>
+  <div class="oops"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#b23b3b"/><path d="M20 10v13" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="20" cy="29" r="2.2" fill="#fff"/></svg><div><b>Common mistake</b><p>"A DNA profile reads my whole genome and shows my diseases." No. A forensic profile reads only a few repeat-number markers. It is used to identify people, not to read their health.</p></div></div>
+  <div class="fun"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="17" r="11" fill="#f2a65e"/><path d="M15 27h10v5a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3z" fill="#0c5059"/><path d="M16 17l4 5 4-5" fill="none" stroke="#fff" stroke-width="2"/></svg><div><b>Did you know?</b><p>Identical twins share the same STR profile, because both grew from one fertilised egg with one DNA sequence. Standard forensic profiles cannot tell them apart.</p></div></div>
+  <div class="check" data-check="c7"></div>
+  <div class="refs" data-refs="bangladesh"></div>
+</section>
+
+<!-- ============ REVIEW ============ -->
+<section class="lesson" id="review" data-t="Review and glossary">
+  <div class="kick">Lesson 8</div>
+  <h2>Review before the quiz</h2>
+  <h3>The whole story in seven sentences</h3>
+  <ol class="steplist"><li><span>Griffith (1928): heat-killed S bacteria turned living R bacteria into S, and the change was inherited. He called it transformation.</span></li><li><span>Avery, MacLeod and McCarty (1944): destroying protein or RNA did not stop transformation; destroying DNA did. The transforming principle is DNA.</span></li><li><span>Hershey and Chase (1952): a phage's ³⁵S-labelled protein stays outside the cell, while its ³²P-labelled DNA goes in and is passed to new phages.</span></li><li><span>Chargaff: in double-stranded DNA, A = T and G = C, but the GC content differs between species.</span></li><li><span>Franklin and Gosling's X-ray data, Chargaff's rules and chemistry led Watson and Crick to the double helix (1953).</span></li><li><span>Two antiparallel strands, backbones outside, bases paired inside: A–T with 2 hydrogen bonds, G–C with 3; about 2 nm wide, 0.34 nm per base pair.</span></li><li><span>Information is in the base sequence. Small differences between people let labs, like Bangladesh's NFDPL, identify people from DNA profiles.</span></li></ol>
+  <h3>Flip the cards</h3>
+  <p class="src">Tap a card to flip it. Try to answer before you look.</p>
+  <div class="flash" id="flash"></div>
+  <div class="mem"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#e8a33d"/><path d="M20 9l3.3 6.8 7.5 1.1-5.4 5.3 1.3 7.4L20 26.1l-6.7 3.5 1.3-7.4-5.4-5.3 7.5-1.1z" fill="#fff"/></svg><div><b>Remember it</b><p>All the memory tricks from this module:</p><ul>
+  <li><b>S = Smooth = Sugar coat = Sickens;</b> R = Rough = Removed by the immune system.</li>
+  <li><b>Break the DNA, break the change</b> (Avery's DNase test).</li>
+  <li><b>S for Shell, P for Program</b> (³⁵S protein, ³²P DNA).</li>
+  <li><b>Find one, get four:</b> A = T, G = C, and halves add to 100%.</li>
+  <li><b>Big + small = same width;</b> A–T 2 bonds, G–C 3 bonds.</li>
+  <li><b>Apple in the Tree, Car in the Garage;</b> complement first, reverse second.</li>
+  <li><b>One from Ma, one from Baba</b> at every STR marker.</li></ul></div></div>
+  <h3>Glossary</h3>
+  <p class="src">Tap <b class="bn">বাংলা</b> at the top to add Bangla meanings.</p>
+  <div class="scroll"><table class="tbl stack"><thead><tr><th>Term</th><th>Meaning</th><th class="bnc">বাংলায়</th></tr></thead><tbody id="gloss"></tbody></table></div>
+  <h3>Explain it in your own words</h3>
+  <p>Answer your cousin from the opening story: how do we know that genes are made of DNA, not protein? Write 3–4 sentences about the Hershey–Chase experiment. Try to use the words <i>protein coat</i>, <i>³⁵S</i>, <i>³²P</i> and <i>inside the cell</i>. Your text stays in this browser only.</p>
+  <textarea id="own" aria-label="Your explanation"></textarea>
+  <h3>Go further (optional)</h3>
+  <div class="res">
+    <a href="https://openstax.org/books/biology-2e/pages/14-1-historical-basis-of-modern-understanding">OpenStax Biology 2e, Section 14.1: Historical basis of modern understanding<span>Free textbook · beginner · Griffith, Avery, Hershey–Chase and Chargaff, with figures</span></a>
+    <a href="https://ocw.mit.edu/courses/7-01sc-fundamentals-of-biology-fall-2011/pages/molecular-biology/dna-structure-classic-experiments/">MIT OpenCourseWare 7.01SC: DNA structure, classic experiments<span>Free university lecture and problems · intermediate</span></a>
+    <a href="https://pdb101.rcsb.org/motm/23">PDB-101 Molecule of the Month: DNA<span>Free · beginner · real DNA structures you can explore in 3D</span></a>
+    <a href="https://ed.ted.com/lessons/rosalind-franklin-dna-s-unsung-hero-claudio-l-guerra">TED-Ed: Rosalind Franklin, DNA's unsung hero<span>4-minute animated lesson · the story behind Photo 51</span></a>
+  </div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section class="lesson" id="quiz" data-t="Module quiz">
+  <div class="kick">Graded quiz</div>
+  <h2>Module 101.03 quiz</h2>
+  <div class="qhead"><div><b id="qtitle">10 questions · pass at 8</b><br><span id="qrule">Hints are free. Two retakes right away; after a third miss, the quiz opens again in 24 hours.</span></div><div><span id="qcount"></span><div class="qbar"><s id="qbar"></s></div></div></div>
+  <div id="quizbody"><p>The quiz needs JavaScript. Please open this page in Chrome, Edge, Firefox or Safari.</p></div>
+</section>
+
+<!-- ============ FINISH ============ -->
+<section class="lesson" id="finish" data-t="Finish">
+  <div class="kick">Finish</div>
+  <h2 id="fintitle">Pass the quiz to finish this module</h2>
+  <div id="finbody"><p>When you pass, a completion card appears here.</p></div>
+</section>
+
+</main>
+</div>
+<footer class="pager"><button type="button" class="ghost" id="prev">Back</button><span id="where"></span><button type="button" id="next">Next</button></footer>
+<div class="tip" id="tip" hidden></div>
+<canvas id="confetti" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20"></canvas>
+
+<script>
+{
+const KEY='mbio101-03-v1';
+let S={seen:[],checks:{},quiz:{fails:0,lock:0,passed:false,best:0},own:'',name:''};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)S=Object.assign(S,s);}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PH=n=>RM?'':`ph ph${n}`;
+const segBtns=(el,items,cur)=>{el.innerHTML=items.map(([v,l])=>`<button type="button" data-v="${v}" class="${String(v)===String(cur)?'pick':''}" aria-pressed="${String(v)===String(cur)}">${l}</button>`).join('')};
+const segPick=(el,v)=>el.querySelectorAll('button').forEach(b=>{const on=b.dataset.v===String(v);b.classList.toggle('pick',on);b.setAttribute('aria-pressed',on)});
+const BC={A:'#d98a1c',T:'#b23b3b',G:'#3f9ea0',C:'#2d6db5'},PAIR={A:'T',T:'A',G:'C',C:'G'};
+const INK='style="fill:var(--ink);stroke:none"',MUTE='style="fill:var(--mute);stroke:none"';
+
+/* ---------- glossary ---------- */
+const G={
+ 'Transformation':['A change in a cell\'s traits caused by taking up DNA from outside. The change is passed to its offspring.','বাইরে থেকে DNA গ্রহণ করে cell-এর বৈশিষ্ট্য বদলে যাওয়া; এই পরিবর্তন তার বংশধরেরাও পায়।'],
+ 'Transforming principle':['Griffith\'s unknown substance that caused transformation. Avery\'s team showed that it is DNA.','Griffith-এর সেই অজানা পদার্থ যা transformation ঘটায়। Avery-র দল দেখান যে এটি DNA।'],
+ 'Pneumococcus':['Streptococcus pneumoniae, a bacterium that causes pneumonia.','Streptococcus pneumoniae, যে bacterium pneumonia রোগ ঘটায়।'],
+ 'Capsule':['A sugar coat around some bacteria that hides them from the immune system.','কিছু bacteria-র চারপাশের sugar-এর আবরণ, যা তাদের immune system থেকে লুকিয়ে রাখে।'],
+ 'In vitro':['In a test tube or dish, outside a living body. Latin for "in glass".','জীবন্ত দেহের বাইরে, test tube বা dish-এ। Latin অর্থ "কাচের মধ্যে"।'],
+ 'Protease':['An enzyme that cuts proteins. Trypsin and chymotrypsin are proteases.','যে enzyme protein কাটে। Trypsin ও chymotrypsin হলো protease।'],
+ 'RNase':['Ribonuclease: an enzyme that cuts RNA.','Ribonuclease: যে enzyme RNA কাটে।'],
+ 'DNase':['Deoxyribonuclease: an enzyme that cuts DNA.','Deoxyribonuclease: যে enzyme DNA কাটে।'],
+ 'Bacteriophage':['A virus that infects bacteria; phage for short. Phage T2 is a protein coat with DNA inside.','যে virus bacteria-কে আক্রমণ করে; সংক্ষেপে phage। Phage T2 হলো একটি protein coat, যার ভেতরে DNA থাকে।'],
+ 'Radioactive label':['A radioactive atom, such as ³⁵S or ³²P, built into a molecule so that a counter can track where it goes.','³⁵S বা ³²P-এর মতো radioactive atom, যা molecule-এ যুক্ত করলে counter দিয়ে তার অবস্থান খুঁজে পাওয়া যায়।'],
+ 'Centrifuge':['A machine that spins tubes very fast, so heavy things such as cells sink to the bottom.','যে যন্ত্র tube খুব দ্রুত ঘোরায়, ফলে cell-এর মতো ভারী জিনিস নিচে জমা হয়।'],
+ 'Pellet':['The solid that collects at the bottom of a tube after centrifuging.','Centrifuge করার পর tube-এর তলায় জমা হওয়া কঠিন অংশ।'],
+ 'Supernatant':['The liquid above the pellet after centrifuging.','Centrifuge করার পর pellet-এর উপরের তরল অংশ।'],
+ 'Chargaff\'s rules':['In double-stranded DNA, A = T and G = C, so purines equal pyrimidines.','Double-stranded DNA-তে A = T এবং G = C, তাই purine ও pyrimidine-এর পরিমাণ সমান।'],
+ 'GC content':['The percentage of the bases in DNA that are G or C.','DNA-র মোট base-এর মধ্যে G ও C-এর শতকরা হার।'],
+ 'X-ray diffraction':['A method that shines X-rays through a sample. The pattern of scattered spots reveals the shape of the molecules.','Sample-এর মধ্য দিয়ে X-ray পাঠানোর পদ্ধতি; ছড়িয়ে পড়া বিন্দুর pattern থেকে molecule-এর আকার বোঝা যায়।'],
+ 'Double helix':['Two strands wound around a common axis, like a twisted ladder.','একই অক্ষের চারপাশে পেঁচানো দুটি strand, পেঁচানো মইয়ের মতো।'],
+ 'Base pair':['Two bases on opposite strands held together by hydrogen bonds: A–T or G–C.','বিপরীত strand-এর দুটি base, যা hydrogen bond দিয়ে যুক্ত: A–T বা G–C।'],
+ 'Complementary':['Matching by the pairing rules: A with T, G with C.','Pairing নিয়ম অনুযায়ী মিল: A-এর সাথে T, G-এর সাথে C।'],
+ 'Antiparallel':['Running in opposite directions: one strand 5′→3′, its partner 3′→5′.','বিপরীত দিকে চলা: একটি strand 5′→3′, তার সঙ্গী 3′→5′।'],
+ 'Major and minor grooves':['The wide and narrow spiral gaps on the surface of the double helix.','Double helix-এর গায়ে চওড়া ও সরু পেঁচানো খাঁজ।'],
+ 'Ångström (Å)':['A unit of length: 0.1 nm, or one ten-billionth of a metre.','দৈর্ঘ্যের একক: 0.1 nm, অর্থাৎ এক মিটারের এক হাজার কোটি ভাগের এক ভাগ।'],
+ 'Reverse complement':['The partner strand written 5′→3′: write the complement of each base, then reverse the order.','5′→3′ দিকে লেখা সঙ্গী strand: প্রতিটি base-এর complement লিখে তারপর ক্রম উল্টে দিতে হয়।'],
+ 'STR':['Short tandem repeat: a short DNA sequence repeated many times in a row. The number of repeats differs between people.','Short tandem repeat: পরপর বহুবার পুনরাবৃত্ত ছোট DNA sequence; পুনরাবৃত্তির সংখ্যা মানুষভেদে ভিন্ন।'],
+ 'DNA profile':['The repeat numbers at a set of STR markers, used to identify a person.','কয়েকটি STR marker-এর repeat সংখ্যার তালিকা, যা দিয়ে মানুষ শনাক্ত করা হয়।']
+};
+$('gloss').innerHTML=Object.entries(G).map(([k,v])=>`<tr><td data-l="Term"><b>${k}</b></td><td data-l="Meaning">${v[0]}</td><td data-l="বাংলায়" class="bn bnc">${v[1]}</td></tr>`).join('');
+const tip=$('tip');
+document.addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c){tip.hidden=true;return}const k=c.dataset.term;if(!G[k])return;tip.innerHTML=`<b>${k}</b>${G[k][0]}<span class="bn">${G[k][1]}</span>`;tip.hidden=false;const r=c.getBoundingClientRect();const w=Math.min(320,innerWidth*.9);tip.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left))+'px';tip.style.top=(r.bottom+8+tip.offsetHeight>innerHeight?r.top-tip.offsetHeight-8:r.bottom+8)+'px'});
+
+/* ---------- inline checks ---------- */
+const CK={
+ c1:{q:'In Griffith\'s experiment, which injection showed that something passed from dead cells into living cells?',o:['Live R + heat-killed S: the mouse died and live S bacteria were found','Live S alone: the mouse died','Heat-killed S alone: the mouse lived','Live R alone: the mouse lived'],a:0,e:'No live S cells were injected, yet live S cells came out. The R cells had been transformed.'},
+ c2:{q:'Avery\'s team treated the S-cell extract with DNase before adding it to R cells. What happened?',o:['No S colonies grew: transformation stopped','S colonies grew as usual','The R cells all died','The extract turned into protein'],a:0,e:'Break the DNA, break the change. DNA is the transforming principle.'},
+ c3:{q:'After blending and spinning, where was most of the ³²P?',o:['In the pellet, with the bacterial cells','In the liquid, with the empty coats','It had disappeared','Exactly half in each'],a:0,e:'About 85% stayed with the cells, because the phage DNA had gone inside.'},
+ c4:{q:'A DNA sample is 22% C. What percent is A?',o:['28%','22%','56%','44%'],a:0,e:'C = G = 22%, so G + C = 44%. A + T = 56%, and A = 28%.'},
+ c5:{q:'Why does a purine always pair with a pyrimidine?',o:['It keeps every rung of the ladder the same width','Purines are positive and pyrimidines are negative','It makes the two strands run in the same direction','It lets A pair with G'],a:0,e:'Big + small = same width, about 2 nm across the helix.'},
+ c6:{q:'What is the reverse complement of 5′-GAATTC-3′?',o:['5′-GAATTC-3′','5′-CTTAAG-3′','5′-GTTAAC-3′','5′-TTCGAA-3′'],a:0,e:'Complement: 3′-CTTAAG-5′. Read right to left: 5′-GAATTC-3′. It is its own reverse complement.'},
+ c7:{q:'At one marker, a child has 9 and 12. The mother has 9 and 14. Which man could be the father?',o:['12 and 15','10 and 14','8 and 9','11 and 13'],a:0,e:'The 9 came from the mother, so the 12 must come from the father.'}
+};
+document.querySelectorAll('[data-check]').forEach(box=>{const id=box.dataset.check,c=CK[id];const order=shuffle(c.o.map((_,i)=>i));
+ box.innerHTML=`<h3>Quick check</h3><p>${c.q}</p><div class="opts">${order.map(i=>`<button type="button" data-i="${i}">${c.o[i]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
+ if(S.checks[id]){box.querySelectorAll('.opts button').forEach(x=>{x.disabled=true;if(+x.dataset.i===c.a)x.classList.add('right')});box.querySelector('.fb').innerHTML=`<b class="res-ok">★ earned.</b> ${c.e}`}
+ box.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,ok=i===c.a;b.classList.add(ok?'right':'wrong');b.classList.remove('wob','popin');void b.offsetWidth;b.classList.add(ok?'popin':'wob');if(ok){box.querySelectorAll('.opts button').forEach(x=>x.disabled=true);S.checks[id]=1;save();nav()}box.querySelector('.fb').innerHTML=ok?`<b class="res-ok">Correct! ★ earned.</b> ${c.e}`:'<b class="res-no">Not quite.</b> Try another answer.'});
+});
+
+/* ---------- shared drawings ---------- */
+const plate=(cx,cy,r,S1,R1,cap)=>{let s=`<ellipse cx="${cx}" cy="${cy+4}" rx="${r+4}" ry="${r*.62+4}" fill="#c9d3d4"/><ellipse cx="${cx}" cy="${cy}" rx="${r}" ry="${r*.62}" fill="#f4e7c2" stroke="#b9a874" stroke-width="2"/>`;
+ const pts=[[-.55,-.2],[-.2,-.45],[.25,-.35],[.55,0],[.3,.4],[-.15,.3],[-.5,.3],[.05,-.05],[.6,-.35],[-.35,-.05],[.0,.5],[-.7,.05]];
+ pts.slice(0,R1).forEach(([x,y],i)=>{const px=cx+x*r*.9,py=cy+y*r*.55;s+=`<path d="M${px-5} ${py}l3 -4 4 1 3 3 -2 4 -5 1z" fill="#cbb98a" stroke="#9b8a5c" stroke-width="1"/>`});
+ pts.slice(0,S1).forEach(([x,y],i)=>{const px=cx+(x*.9+.08)*r,py=cy+(y+.12)*r*.5;s+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="8" fill="#ffffff" stroke="#a89a6c" stroke-width="1.5"/><ellipse cx="${(px-2.5).toFixed(1)}" cy="${(py-3).toFixed(1)}" rx="3" ry="2" fill="#e8f4f4"/>`});
+ return s+(cap?`<text x="${cx}" y="${cy+r*.62+24}" text-anchor="middle" ${INK}>${cap}</text>`:'')};
+const tube=(x,y,c1,c2,lab)=>`<path d="M${x} ${y}h28v58a14 14 0 0 1-28 0z" fill="none" stroke="#56676b" stroke-width="3"/><path d="M${x+2} ${y+22}h24v36a12 12 0 0 1-24 0z" fill="${c1}"/>${c2?`<path d="M${x+14} ${y+22}h12v36a12 12 0 0 1-12 12z" fill="${c2}"/>`:''}${lab?`<text x="${x+14}" y="${y-8}" text-anchor="middle" ${INK}>${lab}</text>`:''}`;
+
+/* ---------- L1: Griffith ---------- */
+{
+const GT=[['sL','Live S','#d98a1c',null],['rL','Live R','#3f9ea0',null],['sK','Heat-killed S','#8b6a4f',null],['mix','Live R + heat-killed S','#3f9ea0','#8b6a4f']];
+const GR={sL:[1,'S','<b>The mouse died of pneumonia.</b> Live S bacteria were in its blood. Their sugar capsule hid them from the immune system.'],
+ rL:[0,'','<b>The mouse stayed healthy.</b> Its immune system cleared the R bacteria, which have no capsule. No living bacteria were left in the blood.'],
+ sK:[0,'','<b>The mouse stayed healthy.</b> Heat had killed the S bacteria, and dead bacteria cannot grow. No living bacteria in the blood.'],
+ mix:[1,'S','<b>Surprise! The mouse died,</b> and its blood was full of <b>live S bacteria</b>, although no live S cells were injected. Something from the dead S cells turned the living R cells into S cells.']};
+const done=[];let cur=null;
+const icon=([k,l,c1,c2])=>`<svg viewBox="0 0 34 52" aria-hidden="true"><path d="M3 2h28v36a14 14 0 0 1-28 0z" fill="none" stroke="#56676b" stroke-width="3"/><path d="M5 18h24v20a12 12 0 0 1-24 0z" fill="${c1}"/>${c2?`<path d="M17 18h12v20a12 12 0 0 1-12 12z" fill="${c2}"/>`:''}</svg>`;
+const draw=()=>{$('gtubes').innerHTML=GT.map((g,i)=>`<button type="button" data-k="${g[0]}" class="${cur===g[0]?'pick':''} ${done.includes(g[0])?'done':''}" aria-pressed="${cur===g[0]}">${icon(g)}<span>${i+1}. ${g[1]}</span></button>`).join('')};
+const mouse=(x,y,dead)=>{const body=dead?'#b9c3c4':'#f1ece4';
+ return `<g transform="translate(${x} ${y}) ${dead?'rotate(8)':''}"><path d="M-46 6C-70 10-74 30-58 36" fill="none" stroke="#c48f86" stroke-width="3" stroke-linecap="round"/><ellipse cx="0" cy="0" rx="48" ry="27" fill="${body}" stroke="#56676b" stroke-width="2"/><circle cx="44" cy="-12" r="19" fill="${body}" stroke="#56676b" stroke-width="2"/><circle cx="36" cy="-30" r="10" fill="#f2b8b0" stroke="#56676b" stroke-width="2"/><circle cx="62" cy="-8" r="3.5" fill="#c4703f"/>${dead?'<path d="M46 -16h8" stroke="#16262a" stroke-width="2.5" stroke-linecap="round"/>':'<circle cx="50" cy="-15" r="3" fill="#16262a"/>'}<path d="M-24 24v8M18 24v8" stroke="#56676b" stroke-width="3" stroke-linecap="round"/></g>`};
+function scene(k){const g=GT.find(x=>x[0]===k),[dead,found,txt]=GR[k];
+ let s=tube(24,70,g[2],g[3],'');
+ s+=`<g class="${PH(1)}"><rect x="66" y="100" width="46" height="12" rx="3" fill="#dfe8e9" stroke="#56676b" stroke-width="2"/><path d="M58 106h8M112 106h18" stroke="#56676b" stroke-width="2.5"/><rect x="70" y="102" width="${dead?30:22}" height="8" fill="${g[2]}"/></g>`;
+ s+=`<g class="${PH(2)}">${mouse(196,118,dead)}<text x="196" y="190" text-anchor="middle" ${INK}>${dead?'Died of pneumonia':'Stayed healthy'}</text></g>`;
+ s+=`<g class="${PH(3)}">${plate(345,96,56,found==='S'?7:0,0,'Blood on a plate')}${found?'':`<text x="345" y="100" text-anchor="middle" ${MUTE}>no growth</text>`}</g>`;
+ $('gsvg').innerHTML=s;
+ $('gout').innerHTML=txt+(done.length===4?'<br><br><b>All four tested.</b> Compare tubes 3 and 4: dead S cells alone do nothing, but they can change living R cells.':'');}
+function addRow(k){const g=GT.find(x=>x[0]===k),[dead,found]=GR[k];
+ const rows=GT.filter(x=>done.includes(x[0])).map(x=>{const [d,f]=GR[x[0]];return `<tr class="${x[0]===k?'new':''}"><td data-l="Injected">${x[1]}</td><td data-l="Mouse" class="res ${d?'dead':'alive'}">${d?'Died':'Healthy'}</td><td data-l="Living bacteria">${f?'<b>Live S</b> (smooth, with capsule)':'None'}</td></tr>`});
+ $('gtab').innerHTML=rows.join('')}
+$('gtubes').onclick=e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;if(!done.includes(cur))done.push(cur);draw();scene(cur);addRow(cur)};
+draw();$('gsvg').innerHTML=`${plate(345,96,56,0,0,'')}${mouse(196,118,false)}<text x="196" y="190" text-anchor="middle" ${MUTE}>Waiting for an injection</text>`;
+}
+
+/* ---------- L2: Avery ---------- */
+{
+const EN=[['none','No enzyme','nothing','Nothing was destroyed, so the extract still holds protein, RNA and DNA.'],['prot','Protease','protein','Protein was destroyed, but RNA and DNA are still there.'],['rnase','RNase','RNA','RNA was destroyed, but protein and DNA are still there.'],['dnase','DNase','DNA','DNA was destroyed, but protein and RNA are still there.']];
+let cur='none';const done=[];
+segBtns($('aenz'),EN.map(e=>[e[0],e[1]]),cur);
+$('aenz').onclick=e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.v;segPick($('aenz'),cur);$('aout').innerHTML=`Extract treated with <b>${EN.find(x=>x[0]===cur)[1]}</b>. Now press 2.`};
+function run(){const e=EN.find(x=>x[0]===cur),tf=cur!=='dnase';if(!done.includes(cur))done.push(cur);
+ let s=tube(20,70,'#8b6a4f',null,'extract');
+ s+=`<g class="${PH(1)}"><text x="78" y="72" ${INK}>+ ${e[1]}</text><path d="M66 104h30" stroke="#56676b" stroke-width="2.5" marker-end="url(#ah)"/><text x="78" y="128" ${MUTE}>+ live R cells</text></g>`;
+ s+=`<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5 0 10z" fill="#56676b"/></marker></defs>`;
+ s+=`<g class="${PH(2)}">${plate(290,100,86,tf?5:0,12,'After one night of growth')}</g>`;
+ $('asvg').innerHTML=s;
+ $('aout').innerHTML=`${e[3]}<br><br>${tf?'<b class="res-ok">Large, shiny S colonies grew</b> among the small rough R colonies. Transformation happened.':'<b class="res-no">Only small, rough R colonies grew.</b> No transformation.'}`+(done.length===4?'<br><br><b>All four tested.</b> Only destroying DNA stopped transformation, so the transforming principle is DNA.':'');
+ $('atab').innerHTML=EN.filter(x=>done.includes(x[0])).map(x=>`<tr class="${x[0]===cur?'new':''}"><td data-l="Treated with">${x[1]}</td><td data-l="Destroys">${x[2]}</td><td data-l="S colonies?" class="res ${x[0]!=='dnase'?'alive':'dead'}">${x[0]!=='dnase'?'Yes: transformed':'No'}</td></tr>`).join('')}
+$('arun').onclick=run;
+$('asvg').innerHTML=plate(290,100,86,0,0,'Empty plate');
+}
+
+/* ---------- L3: Hershey and Chase ---------- */
+{
+const LAB={S:['³⁵S','Radioactive sulfur','labels the protein coat','#d98a1c','lS',{liq:75,pel:25,kid:'less than 1%',kidv:1}],P:['³²P','Radioactive phosphorus','labels the DNA','#2d6db5','lP',{liq:15,pel:85,kid:'30% or more',kidv:30}]};
+const STEP=['Infect','Blend','Spin','Measure','New phages'];
+let lab=null,st=0;const done={S:0,P:0};
+const GREY='#9aa7a9';
+$('hlab').innerHTML=Object.entries(LAB).map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="false"><span style="color:${v[3]}">${v[0]}</span> ${v[1]}<small>${v[2]}</small></button>`).join('');
+const phage=(x,y,coat,dna,rot=0,empty=false)=>`<g transform="translate(${x} ${y}) rotate(${rot})"><path d="M0 -26L11 -20V-8L0 -2 -11 -8V-20Z" fill="${coat}" stroke="#56676b" stroke-width="1.5"/>${empty?'':`<path d="M-4 -20c6 3-6 6 0 9" fill="none" stroke="${dna}" stroke-width="2.5"/>`}<rect x="-2.5" y="-2" width="5" height="12" fill="${coat}" stroke="#56676b" stroke-width="1"/><path d="M0 10l-8 7M0 10l8 7" stroke="#56676b" stroke-width="1.5"/></g>`;
+const cell=(x,y,dna)=>`<g transform="translate(${x} ${y})"><rect x="-30" y="-13" width="60" height="26" rx="13" fill="#e4eef0" stroke="#56676b" stroke-width="2"/>${dna?`<path d="M-16 0c5-7 9 7 14 0s9 7 14 0" fill="none" stroke="${dna}" stroke-width="3"/>`:''}</g>`;
+const CELLS=[[82,92],[170,150],[200,78],[96,178]],PELLET=[[70,206],[134,212],[198,206],[104,190],[168,192]].slice(0,4);
+function scene(){const L=LAB[lab],coat=lab==='S'?L[3]:GREY,dna=lab==='P'?L[3]:GREY;let s='';
+ s+=`<path d="M24 14V214a18 18 0 0 0 18 18H238a18 18 0 0 0 18-18V14" fill="#f3f8f8" stroke="#56676b" stroke-width="3"/>`;
+ if(st===0){CELLS.forEach(c=>s+=cell(c[0],c[1],''));[[60,40],[140,44],[220,120],[150,96],[60,140],[230,196]].forEach(([x,y],i)=>s+=phage(x,y,coat,dna,i*25-40))}
+ if(st===1){CELLS.forEach(c=>{s+=cell(c[0],c[1],dna);s+=phage(c[0]-12,c[1]-30,coat,dna,0,true)+phage(c[0]+14,c[1]-30,coat,dna,0,true)})}
+ if(st===2){CELLS.forEach(c=>s+=cell(c[0],c[1],dna));[[52,40],[120,36],[226,40],[140,110],[60,128],[236,140],[226,214],[46,210]].forEach(([x,y],i)=>s+=`<g class="${RM?'':'jig'}">${phage(x,y,coat,dna,i*40,true)}</g>`)}
+ if(st>=3){s+=`<path d="M26 192H254" stroke="#56676b" stroke-width="1.5" stroke-dasharray="5 4"/><text x="252" y="188" text-anchor="end" ${MUTE}>pellet</text><text x="252" y="30" text-anchor="end" ${MUTE}>liquid</text>`;
+   PELLET.forEach(c=>s+=cell(c[0],c[1],dna));[[52,50],[120,46],[200,54],[140,110],[70,128],[210,140],[160,160],[60,90]].forEach(([x,y],i)=>s+=phage(x,y,coat,dna,i*40,true))}
+ if(st===5){s+=`<g class="${PH(1)}">`;[[300,60],[340,90],[380,60],[300,140],[380,150],[340,180]].forEach(([x,y],i)=>s+=phage(x,y,'#c9d3d4',lab==='P'&&i<2?L[3]:'#c9d3d4',0));s+=`<text x="340" y="232" text-anchor="middle" ${INK}>new phages</text></g>`}
+ else{const ti=['Ready','Infect','Blend','Spin','Measure'][st];
+   s+=`<text x="348" y="40" text-anchor="middle" ${INK}>${ti}</text>`;
+   if(st===2)s+=`<g transform="translate(348 128)"><path d="M-28 -50H28L20 24H-20Z" fill="#e4eef0" stroke="#56676b" stroke-width="3"/><rect x="-34" y="24" width="68" height="30" rx="6" fill="#56676b"/><circle cx="0" cy="39" r="5" fill="#f2a65e"/><g class="${RM?'':'spin'}"><path d="M-14 14H14M0 6V22" stroke="#c4703f" stroke-width="4" stroke-linecap="round"/></g></g>`;
+   if(st===3)s+=`<g transform="translate(348 124)"><g class="${RM?'':'spin'}"><circle r="40" fill="#e4eef0" stroke="#56676b" stroke-width="3"/>${[0,90,180,270].map(a=>`<rect x="-6" y="-36" width="12" height="26" rx="5" fill="#c9d3d4" stroke="#56676b" stroke-width="1.5" transform="rotate(${a})"/>`).join('')}<circle r="6" fill="#56676b"/></g></g>`;
+   if(st===4)s+=`<g transform="translate(348 124)"><rect x="-56" y="-34" width="112" height="68" rx="10" fill="#16262a"/><text x="0" y="-12" text-anchor="middle" style="fill:#cfe;stroke:none;font:600 12px Inter,sans-serif">liquid · pellet</text><text x="0" y="16" text-anchor="middle" style="fill:#5fd39b;stroke:none;font:700 22px Inter,sans-serif">${lab==='S'?'75 · 25':'15 · 85'}</text></g>`;}
+ $('hsvg').innerHTML=s}
+const TXT={S:['Phages with ³⁵S-labelled (orange) coats. Press <b>Infect</b>.','The phages stick to the outside of the cells and inject their DNA. Notice: the orange label stays on the coats, outside.','The blender shakes the empty coats off the cells. The cells are not broken.','The centrifuge spins the tube. Heavy cells sink into the <b>pellet</b>; light empty coats stay in the <b>liquid</b>.','Most ³⁵S is in the <b>liquid</b> (75%), with the empty coats. The protein did not go into the cells.','The infected cells burst and release new phages. They carry <b>less than 1%</b> of the parents\' ³⁵S. Protein is not passed on.'],
+ P:['Phages with ³²P-labelled (blue) DNA inside their heads. Press <b>Infect</b>.','The phages stick to the cells and inject their DNA. The blue label moves <b>inside</b> the cells.','The blender shakes the empty coats off. The blue DNA is already inside the cells.','The centrifuge spins the tube. Cells, with the blue DNA inside, sink into the <b>pellet</b>.','Most ³²P is in the <b>pellet</b> (85%), inside the cells. The DNA went in.','The infected cells burst and release new phages. They carry <b>30% or more</b> of the parents\' ³²P. DNA is passed on.']};
+function meter(){const L=LAB[lab][5],c=LAB[lab][4];let h='';
+ if(st>=4)h+=`<div><span>In the liquid</span><s class="${c}" style="width:${L.liq}%"></s><em>${L.liq}%</em></div><div><span>In the pellet</span><s class="${c}" style="width:${L.pel}%"></s><em>${L.pel}%</em></div>`;
+ if(st>=5)h+=`<div><span>In new phages</span><s class="${c}" style="width:${L.kidv}%"></s><em>${lab==='S'?'&lt;1%':'≥30%'}</em></div>`;
+ $('hmeter').innerHTML=h}
+function steps(){$('hsteps').innerHTML=STEP.map((t,i)=>`<button type="button" data-i="${i+1}" class="${st>i?'donestep':''}" ${lab&&st===i?'':'disabled'}>${i+1}. ${t}</button>`).join('')}
+function table(){const ks=['S','P'].filter(k=>done[k]);if(!ks.length)return;$('hwrap').hidden=false;
+ $('htab').innerHTML=ks.map(k=>`<tr><td data-l="Label"><b style="color:${LAB[k][3]}">${LAB[k][0]}</b></td><td data-l="Marks">${k==='S'?'Protein coat':'DNA'}</td><td data-l="In the liquid">${LAB[k][5].liq}%</td><td data-l="In new phages">${LAB[k][5].kid}</td></tr>`).join('')}
+function upd(){scene();meter();steps();$('hout').innerHTML=TXT[lab][st]+(st===5&&done.S&&done.P?'<br><br><b>Both labels done.</b> Protein stayed outside; DNA went in and was inherited.':st===5?`<br><br>Now try ${lab==='S'?'³²P':'³⁵S'}.`:'')}
+$('hlab').onclick=e=>{const b=e.target.closest('button');if(!b)return;lab=b.dataset.k;st=0;$('hlab').querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('pick',on);x.setAttribute('aria-pressed',on)});upd()};
+$('hsteps').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;st=+b.dataset.i;if(st===5){done[lab]=1;table()}upd()};
+steps();$('hsvg').innerHTML=`<path d="M24 14V214a18 18 0 0 0 18 18H238a18 18 0 0 0 18-18V14" fill="#f3f8f8" stroke="#56676b" stroke-width="3"/>${CELLS.map(c=>cell(c[0],c[1],'')).join('')}<text x="348" y="120" text-anchor="middle" ${MUTE}>Pick a label</text>`;
+}
+
+/* ---------- L4: Chargaff ---------- */
+{
+const GEN=[['Pf','Malaria parasite',19.4],['Hs','Human',41],['Ec','E. coli',50.8],['Sc','Streptomyces',72.1]];
+const f=v=>String(Math.round(v*100)/100);
+let A=30,gen=null;
+segBtns($('cgen'),GEN.map(g=>[g[0],`${g[1]} · ${g[2]}% GC`]),null);
+function upd(){const T=A,Gc=50-A,C=Gc,gc=2*Gc;$('crange').value=A;$('clab').textContent=`A = ${f(A)}%`;
+ $('cstack').innerHTML=[['A',A],['T',T],['G',Gc],['C',C]].map(([b,v])=>`<span style="width:${v}%;background:${BC[b]}">${v>=6?b:''}</span>`).join('');
+ $('cnums').innerHTML=[['A',A],['T',T],['G',Gc],['C',C]].map(([b,v])=>`<div><b style="color:${BC[b]}">${f(v)}%</b>${b}</div>`).join('');
+ const g=GEN.find(x=>x[0]===gen);
+ $('cout').innerHTML=`${g?`<b>${g[1]}</b> (GC content ${g[2]}%): A + T = ${f(100-g[2])}%, so `:''}A = T = <b>${f(A)}%</b>. Then G + C = 100 − ${f(2*A)} = ${f(gc)}%, so G = C = <b>${f(Gc)}%</b>. GC content: <b>${f(gc)}%</b>.`}
+$('crange').oninput=e=>{A=Math.round(+e.target.value*2)/2;gen=null;segPick($('cgen'),'');upd()};
+$('cgen').onclick=e=>{const b=e.target.closest('button');if(!b)return;gen=b.dataset.v;segPick($('cgen'),gen);A=(100-GEN.find(x=>x[0]===gen)[2])/2;upd()};
+upd();
+$('gcbars').innerHTML=GEN.map(g=>`<div><span>${g[0]==='Pf'?'<i>P. falciparum</i>':g[0]==='Ec'?'<i>E. coli</i> K-12':g[0]==='Sc'?'<i>S. coelicolor</i>':'Human'}</span><s style="width:${g[2]}%"></s><em>${g[2]}%</em></div>`).join('');
+let q=null;
+function newQ(){const t=Math.floor(Math.random()*4),n=5+Math.floor(Math.random()*41);
+ q=t===0?{q:`A DNA sample is <b>${n}% A</b>. What percent is <b>G</b>?`,a:50-n,h:`T = ${n}%, so G + C = ${100-2*n}%. Halve it.`}:
+   t===1?{q:`A DNA sample is <b>${n}% G</b>. What percent is <b>A</b>?`,a:50-n,h:`C = ${n}%, so A + T = ${100-2*n}%. Halve it.`}:
+   t===2?{q:`A genome has a GC content of <b>${2*n}%</b>. What percent is <b>T</b>?`,a:50-n,h:`A + T = ${100-2*n}%, and A = T. Halve it.`}:
+   {q:`A DNA sample is <b>${n}% C</b>. What percent is <b>G</b>?`,a:n,h:'G always equals C in double-stranded DNA.'};
+ if(q.a<0)return newQ();$('cq').innerHTML=q.q;$('cans').value='';$('cfb').innerHTML=''}
+$('ccheck').onclick=()=>{const v=parseFloat(($('cans').value||'').replace(',','.').replace('%',''));if(isNaN(v)){$('cfb').innerHTML='Type a number first.';return}
+ $('cfb').innerHTML=Math.abs(v-q.a)<0.06?`<b class="res-ok">Correct!</b> ${f(q.a)}%. Try another one.`:`<b class="res-no">Not quite.</b> Hint: ${q.h}`};
+$('cans').onkeydown=e=>{if(e.key==='Enter')$('ccheck').click()};
+$('cnew').onclick=newQ;newQ();
+}
+
+/* ---------- L5: helix ---------- */
+{
+const svg=$('hx'),SEQ='ATGCGTACGATCCGATTACGG',PC={A:'#f2a65e',T:'#e59563',G:'#7cc6c4',C:'#5fb3b0'};
+const X0=48,X1=596,N=SEQ.length,dx=(X1-X0)/(N-1),cy=122,R=74,PHI=0.72*Math.PI,W='style="fill:#ffffff;stroke:none"';
+let t=0.9,play=!RM,lab=false,bpt=10.4;
+function draw(){const k=2*Math.PI/(dx*bpt),th=x=>k*(x-X0)+t;let back='',front='',rungs='',ann='';
+ [[0,'#ffd9b3'],[PHI,'#d6eeee']].forEach(([ph,col])=>{for(let x=X0-6;x<X1+6;x+=4){const a=th(x)+ph,b=th(x+4)+ph,z=Math.cos((a+b)/2);
+  const seg=`<path d="M${x} ${(cy+R*Math.sin(a)).toFixed(1)}L${x+4} ${(cy+R*Math.sin(b)).toFixed(1)}" stroke="${col}" stroke-width="${z>0?9:6}" stroke-linecap="round"${z>0?'':' opacity=".45"'}/>`;if(z>0)front+=seg;else back+=seg}});
+ SEQ.split('').forEach((b,i)=>{const x=X0+i*dx,a=th(x),y1=cy+R*Math.sin(a),y2=cy+R*Math.sin(a+PHI),ym=(y1+y2)/2,zm=Math.cos(a)+Math.cos(a+PHI);
+  rungs+=`<g${zm>0?'':' opacity=".55"'}><path d="M${x.toFixed(1)} ${y1.toFixed(1)}V${ym.toFixed(1)}" stroke="${PC[b]}" stroke-width="5"/><path d="M${x.toFixed(1)} ${ym.toFixed(1)}V${y2.toFixed(1)}" stroke="${PC[PAIR[b]]}" stroke-width="5"/></g>`});
+ if(lab){const xs=th0=>{const out=[];for(let m=-3;m<6;m++){const x=X0+(th0-t+2*Math.PI*m)/k;if(x>X0+10&&x<X1-10)out.push(x)}return out};
+  const p1=xs(1.5*Math.PI),p2=xs(1.5*Math.PI-PHI),top=cy-R-12;
+  const p1x=p1.find(x=>x>X0+60),p2b=p2.filter(x=>x<p1x).pop(),p2a=p2.find(x=>x>p1x);
+  if(p2b!==undefined){ann+=`<path d="M${p2b} ${top}H${p1x}" stroke="#fff" stroke-width="1.5"/><text x="${(p2b+p1x)/2}" y="${top-6}" text-anchor="middle" ${W}>minor groove</text>`}
+  if(p2a!==undefined){ann+=`<path d="M${p1x} ${top}H${p2a}" stroke="#f2a65e" stroke-width="1.5"/><text x="${(p1x+p2a)/2}" y="${top-6}" text-anchor="middle" style="fill:#f2a65e;stroke:none">major groove</text>`}
+  const yb=cy+R+16,i0=3;ann+=`<path d="M${X0+i0*dx} ${yb}V${yb+6}H${X0+(i0+1)*dx}V${yb}" fill="none" stroke="#fff" stroke-width="1.5"/><text x="${X0+(i0+1)*dx+8}" y="${yb+11}" ${W}>0.34 nm per base pair</text>`;
+  const yt=yb+28,tw=dx*bpt;ann+=`<path d="M${X0} ${yt}V${yt+6}H${X0+tw}V${yt}" fill="none" stroke="#fff" stroke-width="1.5"/><text x="${X0+tw+8}" y="${yt+11}" ${W}>1 turn = ${bpt} bp ≈ ${(bpt*0.34).toFixed(1)} nm</text>`;
+  ann+=`<path d="M${X0-26} ${cy-R}H${X0-20}V${cy+R}H${X0-26}" fill="none" stroke="#fff" stroke-width="1.5"/><text x="${X0-32}" y="${cy}" text-anchor="middle" transform="rotate(-90 ${X0-32} ${cy})" ${W}>about 2 nm</text>`;
+  ann+=`<text x="${X1}" y="${cy-R-16}" text-anchor="end" style="fill:#ffd9b3;stroke:none">backbone</text>`}
+ svg.innerHTML=back+rungs+front+ann}
+const sec=$('helix');
+(function loop(){if(play&&sec.classList.contains('on')){t+=0.012;draw()}requestAnimationFrame(loop)})();
+$('hxplay').textContent=play?'Pause':'Play';
+$('hxplay').onclick=()=>{play=!play;if(play&&lab){lab=false;$('hxlab').setAttribute('aria-pressed','false');$('hxlab').textContent='Show labels'}$('hxplay').textContent=play?'Pause':'Play';draw()};
+$('hxlab').onclick=()=>{lab=!lab;$('hxlab').setAttribute('aria-pressed',lab);$('hxlab').textContent=lab?'Hide labels':'Show labels';if(lab){play=false;t=0.9;$('hxplay').textContent='Play'}draw()};
+segBtns($('hxturn'),[['10','10 bp/turn (fibre)'],['10.4','10.4 bp/turn (in water)']],'10.4');
+$('hxturn').onclick=e=>{const b=e.target.closest('button');if(!b)return;bpt=+b.dataset.v;segPick($('hxturn'),b.dataset.v);draw()};
+draw();
+}
+/* ---------- L5: does it fit ---------- */
+{
+const PUR={A:1,G:1,C:0,T:0},HB={AT:2,TA:2,GC:3,CG:3};
+let L='A',Rb='T';
+segBtns($('fl'),['A','G','C','T'].map(b=>[b,b]),L);segBtns($('fr'),['A','G','C','T'].map(b=>[b,b]),Rb);
+const poly=(cx,cy,r,a0,n)=>Array.from({length:n},(_,k)=>{const a=(a0+k*360/n)*Math.PI/180;return[cx+r*Math.cos(a),cy+r*Math.sin(a)].map(v=>v.toFixed(1)).join(',')}).join(' ');
+/* rails: inner edges at 34 and 266 -> gap 232. Rings share one edge length (40): purine ~131 px wide, pyrimidine ~69, so purine + pyrimidine leaves a 32 px gap for hydrogen bonds */
+const HR=40,HW=HR*Math.cos(Math.PI/6),PR=HR/(2*Math.sin(Math.PI/5)),PE=PR*Math.cos(Math.PI/5);
+function base(b,side){const col=BC[b],dir=side==='L'?1:-1,x0=side==='L'?34:266,cy=100;let s='',hc;
+ if(PUR[b]){const pc=x0+dir*PR;hc=pc+dir*(PE+HW);s+=`<polygon points="${poly(pc,cy,PR,dir>0?180:0,5)}" fill="${col}" stroke="#fff" stroke-width="2"/>`}
+ else hc=x0+dir*HW;
+ s+=`<polygon points="${poly(hc,cy,HR,30,6)}" fill="${col}" stroke="#fff" stroke-width="2"/><text x="${hc.toFixed(1)}" y="${cy+6}" text-anchor="middle" style="fill:#fff;stroke:none;font:800 18px Inter,sans-serif">${b}</text>`;
+ return [s,hc+dir*HW]}
+function upd(){const [sl,el]=base(L,'L'),[sr,er]=base(Rb,'R'),n=PUR[L]+PUR[Rb],hb=HB[L+Rb]||0;let mid='',txt;
+ if(n===2){mid=`<rect x="${er.toFixed(1)}" y="56" width="${(el-er).toFixed(1)}" height="88" style="fill:none;stroke:var(--no)" stroke-width="3" stroke-dasharray="6 4"/>`;txt=`<b class="res-no">Too wide.</b> ${L} and ${Rb} are both purines (two rings). Together they are wider than the gap, so they would push the backbones apart and make a bulge.`}
+ else if(n===0){mid=`<text x="150" y="40" text-anchor="middle" ${INK}>gap</text><path d="M${el.toFixed(1)} 46H${er.toFixed(1)}" style="stroke:var(--no)" stroke-width="2" stroke-dasharray="4 4"/>`;txt=`<b class="res-no">Too narrow.</b> ${L} and ${Rb} are both pyrimidines (one ring). They cannot reach each other across the gap, so the backbones would pinch in.`}
+ else if(hb){for(let i=0;i<hb;i++){const y=100+(i-(hb-1)/2)*18;mid+=`<path d="M${(el+3).toFixed(1)} ${y}H${(er-3).toFixed(1)}" style="stroke:var(--ink)" stroke-width="3" stroke-dasharray="5 4"/>`}txt=`<b class="res-ok">A perfect fit!</b> ${L}–${Rb} is a purine with a pyrimidine, so the width is just right, and the pair is held by <b>${hb} hydrogen bonds</b>.`}
+ else{mid=`<text x="${(el+er)/2}" y="106" text-anchor="middle" style="fill:var(--no);stroke:none;font:800 18px Inter,sans-serif">✕</text>`;txt=`<b class="res-no">Right width, wrong partner.</b> ${L}–${Rb} is a purine with a pyrimidine, so it fits the gap, but its hydrogen bond points do not line up. This is a <i>mismatch</i>. Cells find and repair most mismatches (Module 201.04).`}
+ $('fsvg').innerHTML=`<rect x="20" y="20" width="14" height="160" rx="5" fill="#ffd9b3" stroke="#56676b" stroke-width="1.5"/><rect x="266" y="20" width="14" height="160" rx="5" fill="#d6eeee" stroke="#56676b" stroke-width="1.5"/><text x="27" y="196" text-anchor="middle" ${MUTE}>5′→</text><text x="273" y="196" text-anchor="middle" ${MUTE}>←5′</text>`+sl+sr+mid;
+ $('fout').innerHTML=txt}
+$('fl').onclick=e=>{const b=e.target.closest('button');if(!b)return;L=b.dataset.v;segPick($('fl'),L);upd()};
+$('fr').onclick=e=>{const b=e.target.closest('button');if(!b)return;Rb=b.dataset.v;segPick($('fr'),Rb);upd()};
+upd();
+}
+
+/* ---------- L6: strand writer ---------- */
+{
+const SEQS=['ATGCCGTA','GGATCCTA','TTAGCACG','CATGAATT','ACGTTGCA','GCTTAACG','TACCGATG'],FAM='CGCGAATTCGCG';
+let top='',bot=[],last=-1,bad=[];
+const rc=s=>s.split('').reverse().map(b=>PAIR[b]).join('');
+function load(s){top=s;bot=[];bad=[];render();$('swout').innerHTML=s===FAM?'This is the 12-base piece from the 1981 crystal structure. Fill in its partner.':'Start with the first empty box.'}
+function render(){const n=top.length;
+ const cells=(arr,blank)=>arr.map((b,i)=>b?`<span class="cell ${bad.includes(i)?'badc':''}" style="background:${BC[b]}">${b}</span>`:`<span class="cell empty ${i===bot.length&&blank?'cur':''}"></span>`).join('');
+ $('swgrid').innerHTML=`<div class="rowx"><span class="end">5′</span>${cells(top.split(''),0)}<span class="end">3′</span></div><div class="bars">${top.split('').map(()=>'<i>⋮</i>').join('')}</div><div class="rowx"><span class="end">3′</span>${cells(Array.from({length:n},(_,i)=>bot[i]||''),1)}<span class="end">5′</span></div>`}
+$('swkeys').innerHTML=['A','T','G','C'].map(b=>`<button type="button" data-b="${b}" style="background:${BC[b]};border-color:${BC[b]};color:#fff">${b}</button>`).join('')+'<button type="button" class="ghost" data-b="del" aria-label="Delete last base">⌫</button>';
+$('swkeys').onclick=e=>{const k=e.target.closest('button');if(!k)return;bad=[];if(k.dataset.b==='del')bot.pop();else if(bot.length<top.length)bot.push(k.dataset.b);render()};
+$('swcheck').onclick=()=>{if(bot.length<top.length){$('swout').innerHTML=`Fill all ${top.length} boxes first (${top.length-bot.length} left).`;return}
+ bad=bot.map((b,i)=>b===PAIR[top[i]]?-1:i).filter(i=>i>=0);render();
+ if(bad.length){$('swout').innerHTML=`<b class="res-no">${bad.length} box${bad.length>1?'es':''} not right</b> (outlined). Remember: A ↔ T, G ↔ C.`;return}
+ const r=rc(top);$('swout').innerHTML=`<b class="res-ok">Correct!</b> The partner reads 3′-${bot.join('')}-5′ from left to right. Written the standard way, read it right to left:<div class="seqout">5′-${r}-3′</div>${r===top?'<b>It is the same as the top strand!</b> This sequence is its own reverse complement, so two copies of it pair with each other.':'This is the reverse complement of the top strand.'}`};
+$('swnew').onclick=()=>{let s;do{s=SEQS[Math.floor(Math.random()*SEQS.length)]}while(s===top);load(s)};
+$('swfam').onclick=()=>load(FAM);
+load(SEQS[0]);
+}
+/* ---------- L6: how many sequences ---------- */
+{
+const fmtBig=n=>{const s=(4n**BigInt(n)).toString();return s.length<=15?BigInt(s).toLocaleString('en-US'):`${s[0]}.${s.slice(1,3)} × 10^${s.length-1}`.replace(/\^(\d+)/,(m,p)=>p.split('').map(d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join(''))};
+function upd(){const n=+$('combr').value,v=Math.pow(4,n);$('combl').textContent=`Length: ${n} base${n>1?'s':''}`;$('combn').textContent=fmtBig(n);
+ $('combt').innerHTML=`4 choices at each of ${n} position${n>1?'s':''}: 4<sup>${n}</sup> different sequences. `+(n<=4?'Small enough to list by hand.':n<=9?'Thousands to hundreds of thousands.':n===10?'About a million.':n<=16?'Millions to billions.':n<=20?'More than the number of people alive today (about 8 billion).':'An enormous number, and real genes are hundreds to thousands of bases long.')}
+$('combr').oninput=upd;upd();
+}
+
+/* ---------- L7: match the family (fictional) ---------- */
+{
+const U=[[11,14],[8,10],[6,9],[20,23]];
+const FAM={A:{M:[[11,12],[8,11],[7,8],[20,22]],F:[[13,14],[9,10],[6,10],[21,22]]},B:{M:[[11,15],[8,9],[6,7],[19,20]],F:[[14,16],[10,12],[9,9],[23,24]]},C:{M:[[14,15],[7,9],[9,10],[23,25]],F:[[11,13],[9,12],[5,6],[18,20]]}};
+let pick=null;
+$('fams').innerHTML=Object.keys(FAM).map(k=>`<button type="button" data-k="${k}" aria-pressed="false">Family ${k}</button>`).join('');
+const fits=(c,m,f)=>m.includes(c[0])&&f.includes(c[1])?[c[0],c[1]]:m.includes(c[1])&&f.includes(c[0])?[c[1],c[0]]:null;
+function render(){const F=pick&&FAM[pick];let ok=0;
+ const cell=(pair,hit,cls)=>pair.map(v=>hit!==null&&v===hit?`<b class="${cls}">${v}</b>`:`<b>${v}</b>`).join(' ');
+ let h=`<thead><tr><th>Marker</th><th>Unknown</th>${F?`<th>Mother ${pick}</th><th>Father ${pick}</th><th>Fit</th>`:''}</tr></thead><tbody>`;
+ U.forEach((u,i)=>{const r=F?fits(u,F.M[i],F.F[i]):null;if(r)ok++;
+  const uc=r?(r[0]===u[0]?[`<b class="m">${u[0]}</b>`,`<b class="f">${u[1]}</b>`]:[`<b class="f">${u[0]}</b>`,`<b class="m">${u[1]}</b>`]).join(' '):'';
+  h+=`<tr><td>Marker ${i+1}</td><td>${r?uc:cell(u,null,'')}</td>${F?`<td>${cell(F.M[i],r?r[0]:null,'m')}</td><td>${cell(F.F[i],r?r[1]:null,'f')}</td><td>${r?'<span class="ok1">✓</span>':'<span class="no1">✗</span>'}</td>`:''}</tr>`});
+ $('ptab').innerHTML=h+'</tbody>';
+ if(!F){$('pout').innerHTML='Pick a family. Shaded numbers show which parent each value could come from.';return}
+ $('pout').innerHTML=ok===4?`<b class="res-ok">Family ${pick} fits at all 4 markers.</b> At every marker, one number can come from the mother (orange) and the other from the father (blue). In a real case, the lab would now test many more markers and calculate how likely a chance match is.`:`<b class="res-no">Family ${pick} does not fit</b> at ${4-ok} marker${4-ok>1?'s':''} (✗). There, the unknown person has a number that neither parent could have given. Try another family.`}
+$('fams').onclick=e=>{const b=e.target.closest('button');if(!b)return;pick=b.dataset.k;$('fams').querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('pick',on);x.setAttribute('aria-pressed',on)});render()};
+render();
+}
+
+/* ---------- quiz ---------- */
+const BANK=[
+ ['exp','In Griffith\'s experiment, which injection killed the mouse even though no living S cells were injected?',['Live R cells mixed with heat-killed S cells','Heat-killed S cells alone','Live R cells alone','Salt water'],0,'Two harmless things together.','The mix killed the mouse, and live S bacteria were found in its blood: the R cells had been transformed.',['','Dead S cells alone did nothing.','R cells alone are cleared by the immune system.','No.'],'griffith'],
+ ['exp','Why did the S strain kill mice while the R strain did not?',['S cells have a sugar capsule that hides them from the immune system','S cells are larger','R cells contain no DNA','R cells are already dead'],0,'S = Sugar coat.','The capsule protects S cells from the immune system; R cells lack it and are cleared.',['','Size is not the reason.','R cells have DNA.','R cells are alive.'],'griffith'],
+ ['exp','Griffith recovered live S bacteria from mice injected with live R + heat-killed S. The best explanation is:',['Something from the dead S cells changed the R cells into S, and the change was inherited','The heat-killed S cells came back to life','The mice made the bacteria','The R cells ate the S cells for food'],0,'The dead stay dead.','A substance from the dead S cells (the transforming principle) transformed the living R cells.',['','Dead cells do not revive.','Mice do not make bacteria.','Eating does not give a heritable capsule.'],'griffith'],
+ ['exp','Avery\'s team treated the S-cell extract with DNase. What happened?',['Transformation stopped: no S colonies grew','Transformation happened as usual','The R cells turned into protein','The S cells came back to life'],0,'Break the DNA, break the change.','Destroying DNA destroyed the transforming activity.',['','That happened with protease or RNase, not DNase.','No.','No.'],'avery'],
+ ['exp','An extract treated with protease still transformed R cells. What does this show?',['Protein is not needed for transformation','Protein is the transforming principle','Nothing: the result cannot be used','DNA is not needed for transformation'],0,'If removing X changes nothing, X is not needed.','Removing protein did not stop transformation, so protein is not the transforming principle.',['','The opposite.','It is a clear, useful result.','The DNase test showed that DNA is needed.'],'avery'],
+ ['exp','After 1944, why did some scientists still doubt that genes are DNA?',['They suspected a hidden trace of protein, and thought DNA was too simple','Avery had used no controls','DNA had not yet been discovered','Avery\'s experiment had killed all the mice'],0,'What could hide in a "pure" sample?','Some thought a trace of protein might do the work, and many believed DNA was too simple to carry information.',['','Avery used careful controls.','DNA was first isolated in the 1860s.','Avery worked in test tubes.'],'avery'],
+ ['hc','Why does ³⁵S label the phage protein but not its DNA?',['Proteins contain sulfur; DNA contains none','DNA contains more sulfur than protein','Sulfur only sticks to viruses','³⁵S labels both equally'],0,'Which atoms are in DNA? C, H, O, N, P.','Sulfur is in the amino acids cysteine and methionine, but not in DNA.',['','DNA has no sulfur.','No.','No.'],'hershey'],
+ ['hc','After blending and centrifuging, where was most of the ³²P?',['In the pellet, with the bacterial cells','In the liquid, with the empty coats','It had disappeared','Exactly half in each'],0,'P for Program: where did the program go?','About 85% of the ³²P stayed with the cells, because the DNA had gone inside.',['','That was the ³⁵S (protein).','Radioactivity does not vanish.','The split was far from even.'],'hershey'],
+ ['hc','What was the blender for?',['To shake the phage coats off the outside of the cells','To break the bacteria open','To kill the phages with heat','To mix the two labels together'],0,'Think "empty syringes".','Blending sheared the attached coats off the cells, so spinning could separate them from the cells.',['','The cells stayed whole.','No heat was used.','Each label was used in a separate experiment.'],'hershey'],
+ ['hc','New phages carried 30% or more of the parents\' ³²P but less than 1% of their ³⁵S. This means:',['DNA, not protein, is passed from parent phage to offspring','Protein is passed to the offspring','Both are passed on equally','Neither is passed on'],0,'Which label shows up in the children?','Genetic material is what passes to the next generation: here, the DNA.',['','Less than 1% of the protein label was passed on.','The numbers are very different.','³²P was passed on.'],'hershey'],
+ ['hc','About a quarter of the ³⁵S stayed in the pellet. The best explanation is:',['Some empty protein coats stayed stuck to the cells after blending','Some protein went into the cells and became DNA','The counter was broken','Sulfur turned into phosphorus'],0,'Real data are never perfect.','Hershey and Chase showed most of it was coats still stuck outside; at least 80% of the protein never entered.',['','Protein does not turn into DNA.','The result was repeatable.','Elements do not change like that.'],'hershey'],
+ ['hc','What is a bacteriophage?',['A virus that infects bacteria','A bacterium that eats viruses','A protein that cuts DNA','A type of white blood cell'],0,'"Phage" comes from a Greek word for "eat".','A bacteriophage (phage) is a virus that infects bacteria, such as T2 in E. coli.',['','The other way round.','That is a nuclease.','No.'],'hershey'],
+ ['chg','A DNA sample is 30% A. What percent is G?',['20%','30%','40%','70%'],0,'A = T, then split the rest.','A = T = 30%, so A + T = 60%, G + C = 40% and G = 20%.',['','That is T, not G.','That is G + C together.','No.'],'chargaff'],
+ ['chg','A DNA sample is 18% G. What percent is A?',['32%','18%','36%','64%'],0,'G = C, then split the rest.','G = C = 18%, so G + C = 36%, A + T = 64% and A = 32%.',['','That is C.','That is G + C.','That is A + T.'],'chargaff'],
+ ['chg','The human genome has a GC content of about 41%. What percent of its bases are A?',['About 29.5%','About 41%','About 20.5%','About 59%'],0,'If GC = 41%, then AT = 59%.','A + T = 59%, and A = T, so A ≈ 29.5%.',['','That is the GC content.','That is G (or C).','That is A + T.'],'chargaff'],
+ ['chg','Which result is impossible for double-stranded DNA?',['A = 20%, T = 30%','A = 35%, G = 15%','G = 10%, C = 10%','A = 25%, G = 25%'],0,'A must equal T.','In double-stranded DNA, A always equals T.',['','Possible: T = 35%, C = 15%.','Possible.','Possible.'],'chargaff'],
+ ['chg','Chargaff\'s rule A = T does NOT have to hold for:',['A single-stranded RNA or DNA molecule','Human DNA','Bacterial DNA','DNA from plants'],0,'Partners only exist when there are two strands.','The rule comes from pairing between two strands; a single strand has no partners.',['','Human DNA is double-stranded.','Bacterial DNA is double-stranded.','Plant DNA is double-stranded.'],'chargaff'],
+ ['chg','Why did it matter that base composition differs between species?',['It showed DNA is not a simple repeat and could carry information','It proved that proteins are the genes','It showed that all species have the same DNA','It showed that DNA contains sulfur'],0,'A boring repeat would be the same everywhere.','Different species had different base ratios, so DNA varies and could encode information.',['','The opposite.','They differ.','DNA has no sulfur.'],'chargaff'],
+ ['helix','In the double helix, where are the bases?',['Inside, paired across the two strands','Outside, facing the water','Only at the two ends','Floating free between the strands'],0,'Backbones outside, bases inside.','The sugar–phosphate backbones are outside; the bases pair on the inside.',['','The phosphates face the water.','Bases are along the whole length.','Each base is bonded to a sugar.'],'helix'],
+ ['helix','Why does a purine always pair with a pyrimidine?',['It keeps every rung the same width','Purines are positive and pyrimidines are negative','It makes the strands run in the same direction','It lets A pair with G'],0,'Big + small = same width.','A two-ring base plus a one-ring base always spans the same distance between the backbones.',['','Bases are not charged like that.','The strands are antiparallel.','A–G would be two purines: too wide.'],'helix'],
+ ['helix','How many hydrogen bonds hold a G–C base pair together?',['3','2','1','4'],0,'G–C grips more.','G–C has 3 hydrogen bonds; A–T has 2.',['','That is A–T.','No.','No.'],'helix'],
+ ['helix','What did Rosalind Franklin and Raymond Gosling contribute?',['X-ray diffraction photos of DNA showing that it is a helix','The blender experiment with phages','The first base counts showing A = T','The mouse experiment'],0,'Photo 51.','Their X-ray photos, including Photo 51, showed the helix and its key distances.',['','That was Hershey and Chase.','That was Chargaff.','That was Griffith.'],'helix'],
+ ['helix','What is the distance between neighbouring base pairs in B-DNA?',['About 0.34 nm (3.4 Å)','About 2 nm','About 34 nm','About 1 mm'],0,'Watson and Crick\'s 3.4 Å.','Base pairs are stacked about 0.34 nm apart; the helix is about 2 nm wide.',['','That is the width.','Far too long.','Far too long.'],'helix'],
+ ['helix','"Antiparallel" means that:',['The two strands run in opposite 5′→3′ directions','The two strands are identical','The bases are outside the helix','The helix turns to the left'],0,'Think of a two-way road.','One strand runs 5′→3′ one way; its partner runs 5′→3′ the other way.',['','They are complementary, not identical.','The bases are inside.','B-DNA is right-handed.'],'helix'],
+ ['helix','Which bonds hold the two strands of the double helix to each other?',['Hydrogen bonds between paired bases','Phosphodiester bonds','Peptide bonds','Covalent bonds between the two backbones'],0,'Weak bonds, so the strands can separate.','Hydrogen bonds join paired bases; covalent bonds hold each strand together.',['','Those join nucleotides along one strand.','Those join amino acids.','The backbones are not covalently linked to each other.'],'helix'],
+ ['pair','What is the partner of 5′-ATGC-3′, written 5′→3′?',['5′-GCAT-3′','5′-TACG-3′','5′-ATGC-3′','5′-CGTA-3′'],0,'Complement, then reverse.','Complement: 3′-TACG-5′. Read right to left: 5′-GCAT-3′.',['','That is the complement, but not reversed.','That is the same strand.','That is only reversed, not complemented.'],'pairing'],
+ ['pair','The partner of 5′-AACG-3′, written directly under it, is:',['3′-TTGC-5′','5′-TTGC-3′','3′-CGTT-5′','3′-AACG-5′'],0,'Under each base, its partner; the ends flip.','Each base gets its partner, and the new strand runs 3′→5′ from left to right.',['','The end labels are wrong: the partner runs the other way.','That also reversed the order.','That copied the letters.'],'pairing'],
+ ['pair','What is the reverse complement of 5′-GGATCC-3′?',['5′-GGATCC-3′','5′-CCTAGG-3′','5′-CCTAGG-5′','5′-GATCCG-3′'],0,'Some sequences read the same both ways.','Complement 3′-CCTAGG-5′, read right to left: 5′-GGATCC-3′. It is its own reverse complement.',['','That is the complement, not reversed.','A strand cannot have two 5′ ends.','No.'],'pairing'],
+ ['pair','How many different DNA sequences are possible with 5 bases?',['1,024','20','625','25'],0,'4 choices at each position.','4 × 4 × 4 × 4 × 4 = 4⁵ = 1,024.',['','That is 4 × 5.','That is 5⁴, not 4⁵.','That is 5 × 5.'],'pairing'],
+ ['pair','Where is the genetic information in DNA stored?',['In the order of the bases','In the sugar–phosphate backbone','In the number of strands','In the width of the helix'],0,'Letters in a sentence.','The backbone is the same everywhere; the order of A, T, G and C carries the information.',['','The backbone repeats the same pattern.','DNA always has two.','The width is constant.'],'pairing'],
+ ['bd','What does a forensic DNA profile compare?',['The number of repeats at several STR markers','The whole genome sequence','A person\'s blood group','The length of the double helix'],0,'GATA GATA GATA…','Profiles compare repeat numbers at a set of STR markers.',['','Not needed for identification.','That is not DNA profiling.','No.'],'bangladesh'],
+ ['bd','At one marker, a child has 9 and 12. The mother has 9 and 14. Which man could be the father?',['12 and 15','10 and 14','8 and 9','11 and 13'],0,'One from Ma, one from Baba.','The child got 9 from the mother, so 12 must come from the father.',['','No 12.','No 12.','No 12.'],'bangladesh'],
+ ['bd','Why do identical twins have the same STR profile?',['They grew from one fertilised egg, so they have the same DNA sequence','They eat the same food','They live in the same house','STR profiles depend only on age'],0,'One egg, one sequence.','Identical twins come from one fertilised egg and share one DNA sequence.',['','Food does not change STRs.','No.','No.'],'bangladesh'],
+ ['bd','Bangladesh\'s DNA Act 2014 defines a DNA profile using at least how many genetic markers?',['10','2','100','1,000'],0,'See Lesson 7.','The Act defines a DNA profile from at least 10 genetic markers.',['','Far too few.','Too many.','Too many.'],'bangladesh'],
+ ['bd','After the Rana Plaza collapse, why could some victims not be identified by DNA?',['Some bodies were handed over without keeping samples, and some families gave none','DNA does not survive in bone or teeth','Profiles cannot be compared between relatives','DNA profiling had not been invented'],0,'A profile needs someone to match.','Without a sample from the body and from a relative, there is nothing to compare.',['','DNA was taken from bone and teeth.','They can: matching relatives is how it works.','It had; the lab used it.'],'bangladesh']
+].map(r=>({cat:r[0],q:r[1],o:r[2],a:r[3],h:r[4],e:r[5],why:r[6],sec:r[7]}));
+const DRAW={exp:2,hc:2,chg:2,helix:2,pair:1,bd:1};
+let Q=[],A={},done=false;
+const makeQ=()=>shuffle(Object.entries(DRAW).flatMap(([c,k])=>shuffle(BANK.filter(q=>q.cat===c)).slice(0,k))).map(q=>{const ix=shuffle(q.o.map((_,i)=>i));return{...q,o:ix.map(i=>q.o[i]),why:ix.map(i=>q.why[i]),a:ix.indexOf(q.a)}});
+const fmtLeft=ms=>{const t=Math.ceil(ms/60000),h=Math.floor(t/60),m=t%60;return h?`${h} h ${m} min`:`${m} min`};
+function quiz(){const b=$('quizbody'),now=Date.now();
+ if(S.quiz.lock>now&&!S.quiz.passed&&!done){b.innerHTML=`<div class="lock"><h3>Quiz locked for now</h3><p>You have missed the pass mark three times. The quiz opens again in <b>${fmtLeft(S.quiz.lock-now)}</b>. Use this time to review the lessons linked in your last feedback.</p></div>`;$('qcount').textContent='';return}
+ if(!Q.length){Q=makeQ();A={};done=false}
+ const sc=Q.filter((q,i)=>A[i]===q.a).length;
+ $('qcount').textContent=done?`Score ${sc}/10`:`${Object.keys(A).length}/10 answered`;$('qbar').style.width=(done?sc:Object.keys(A).length)*10+'%';
+ b.innerHTML=(done?`<div class="check"><div class="ring">${ring(sc)}<h3 class="${sc>=8?'res-ok':'res-no'}">${sc>=8?'Passed':'Not yet'} · ${sc}/10</h3></div><p>${sc>=8?'Well done. Read the explanations below, then go to Finish.':S.quiz.lock>now?'Three misses: the quiz is now locked for 24 hours. Review the linked lessons.':`Review the explanations and linked lessons. Retakes left before the 24-hour wait: ${3-S.quiz.fails}.`}</p>${sc<8&&S.quiz.lock>now?'':`<button type="button" id="again">${sc>=8?'Try a fresh set anyway':'Take a new set of questions'}</button>`}</div>`:'')+
+ Q.map((q,i)=>`<fieldset class="q ${done?(A[i]===q.a?'good':'badq'):''}"><legend>${i+1}. ${q.q}</legend>${q.o.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}" ${A[i]===j?'checked':''} ${done?'disabled':''}><span>${o}</span></label>`).join('')}${done?`<div class="exp"><b class="${A[i]===q.a?'res-ok':'res-no'}">${A[i]===q.a?'Correct.':'Incorrect.'}</b> ${A[i]!==q.a&&q.why[A[i]]?`Your choice: ${q.why[A[i]]} `:''}${q.e} <a href="#${q.sec}">Review this lesson</a></div>`:`<details><summary>Hint</summary><p>${q.h}</p></details>`}</fieldset>`).join('')+
+ (done?'':`<p class="fb" id="qnote" role="status">Answer all ten, then submit.</p><button type="button" id="submit">Submit answers</button>`);
+ b.querySelectorAll('input').forEach(r=>r.onchange=()=>{A[+r.name.slice(1)]=+r.value;$('qcount').textContent=`${Object.keys(A).length}/10 answered`;$('qbar').style.width=Object.keys(A).length*10+'%'});
+ if($('submit'))$('submit').onclick=()=>{const miss=Q.findIndex((_,i)=>A[i]===undefined);if(miss>=0){$('qnote').textContent=`Please answer question ${miss+1}.`;b.querySelectorAll('fieldset')[miss].scrollIntoView({block:'center'});return}
+  done=true;const s=Q.filter((q,i)=>A[i]===q.a).length;S.quiz.best=Math.max(S.quiz.best,s);
+  if(s>=8){S.quiz.passed=true;S.quiz.fails=0}else{S.quiz.fails++;if(S.quiz.fails>=3)S.quiz.lock=Date.now()+864e5}
+  save();quiz();nav();finish();$('quiz').scrollIntoView();document.querySelectorAll('#quizbody fieldset').forEach((f,i)=>{f.style.animationDelay=(i*.06)+'s';f.classList.add(f.classList.contains('good')?'popin':'wob')});if(s>=8)confetti()};
+ if($('again'))$('again').onclick=()=>{Q=[];done=false;quiz();$('quiz').scrollIntoView()};
+}
+function finish(){if(!S.quiz.passed)return;$('fintitle').textContent='Module 101.03 complete';
+ const id='MB101-03-'+(S.id||(S.id=Math.random().toString(36).slice(2,8).toUpperCase()));save();
+ const d=new Date(),ds=d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+ $('finbody').innerHTML=`<p><label for="nm">Your name for the completion card</label><br><input type="text" id="nm" value="${(S.name||'').replace(/[&<>"']/g,'')}" placeholder="Full name"></p>
+ <div class="cert"><small>Completion record</small><h2>DNA: Structure and Evidence</h2><div class="nm" id="nmout">${S.name?S.name.replace(/[&<>"']/g,''):'Your name'}</div><p>completed Module 101.03 of MBIO 101 Foundations of Molecular Biology, best quiz score ${S.quiz.best}/10.</p><small>${ds} · ID ${id} · about 90 minutes of study</small><small>Saved only in this browser. Not an academic credit.</small></div>
+ <p>Next: Module 101.04 RNA: Structure, Types and Functions. <a href="mbio-syllabus.html#mbio101">See the syllabus</a></p>`;
+ $('nm').oninput=e=>{S.name=e.target.value;$('nmout').textContent=S.name||'Your name';save()}}
+function confetti(){if(RM)return;const cv=$('confetti'),x=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;const col=['#f2a65e','#e59563','#7cc6c4','#5fd39b','#0c5059'];
+ const P=Array.from({length:140},()=>({x:innerWidth/2,y:innerHeight*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*13-4,r:Math.random()*6+4,c:col[Math.floor(Math.random()*5)],a:Math.random()*6}));let f=0;
+ const step=()=>{x.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.a+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(++f<150)requestAnimationFrame(step);else x.clearRect(0,0,cv.width,cv.height)};step()}
+function ring(sc){const c=2*Math.PI*34,ok=sc>=8;return `<svg viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="44" r="34" fill="none" stroke="var(--line)" stroke-width="10"/><circle cx="44" cy="44" r="34" fill="none" stroke="${ok?'#2f8f5b':'#c4703f'}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${c*sc/10} ${c}" transform="rotate(-90 44 44)"/><text x="44" y="51" text-anchor="middle" style="font:800 20px Inter,sans-serif;fill:var(--ink);stroke:none">${sc*10}%</text></svg>`}
+
+/* ---------- real papers, data and videos ---------- */
+const IC={j:'<path d="M3 1h7l3 3v11H3z" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M5.5 7h5M5.5 10h5" stroke="#fff" stroke-width="1.4"/>',v:'<path d="M4 2.5l10 5.5-10 5.5z" fill="#fff"/>',d:'<g fill="#fff"><rect x="1" y="1" width="6" height="6" rx="1"/><rect x="9" y="1" width="6" height="6" rx="1"/><rect x="1" y="9" width="6" height="6" rx="1"/><rect x="9" y="9" width="6" height="6" rx="1"/></g>',i:'<rect x="1" y="2" width="14" height="12" rx="2" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="6" cy="6.5" r="1.6" fill="#fff"/><path d="M2 13l4-4 3 3 2-2 4 4" fill="none" stroke="#fff" stroke-width="1.4"/>',n:'<rect x="1.5" y="2" width="13" height="12" rx="1.5" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M4 5.5h8M4 8h4M4 10.5h4" stroke="#fff" stroke-width="1.4"/><rect x="9" y="7.5" width="3" height="3.5" fill="#fff"/>'};
+const TN={j:'Journal paper',v:'Video',d:'Database',i:'Real image',n:'News report'};
+const R={
+ 'griffith':[
+  ['j','Griffith (1928): The significance of pneumococcal types','Journal of Hygiene 27:113 · free in PubMed Central','The original report. Look for the experiments where living R cells were injected together with heat-killed S cells of another type.','https://pmc.ncbi.nlm.nih.gov/articles/PMC2167760/'],
+  ['d','OpenStax Biology 2e, Section 14.1','Free textbook · Figure 14.3','A clear drawing of the four mouse experiments, with S and R colonies.','https://openstax.org/books/biology-2e/pages/14-1-historical-basis-of-modern-understanding'],
+  ['v','MIT 7.01SC: DNA structure, classic experiments','MIT OpenCourseWare · lecture video and notes','A university lecture that walks through Griffith, Avery and Hershey–Chase.','https://ocw.mit.edu/courses/7-01sc-fundamentals-of-biology-fall-2011/pages/molecular-biology/dna-structure-classic-experiments/']],
+ 'avery':[
+  ['j','Avery, MacLeod & McCarty (1944)','Journal of Experimental Medicine 79:137 · free in PubMed Central','Find the enzyme tests: trypsin, chymotrypsin and ribonuclease left the activity intact; enzymes that break down DNA removed it.','https://pmc.ncbi.nlm.nih.gov/articles/PMC2135445/'],
+  ['d','OpenStax Biology 2e, Section 14.1','Free textbook','A short account of how Avery\'s team identified the transforming principle.','https://openstax.org/books/biology-2e/pages/14-1-historical-basis-of-modern-understanding']],
+ 'hershey':[
+  ['j','Hershey & Chase (1952)','Journal of General Physiology 36:39 · free in PubMed Central','Find the blender experiment: how much sulfur and phosphorus came off the cells, and how much label reached the new phages.','https://pmc.ncbi.nlm.nih.gov/articles/PMC2147348/'],
+  ['v','Animation 18: Bacteria and viruses have DNA too','DNA Learning Center, Cold Spring Harbor Laboratory','The story told as if by Hershey himself, from the lab where the experiment was done.','https://dnalc.cshl.edu/view/16395-Animation18-Bacteria-and-viruses-have-DNA-too-.html'],
+  ['v','The Hershey–Chase experiment','Animation 13.1 · Life, 12th edition, Oxford University Press','A step-by-step animation of the labels, the blender and the centrifuge.','https://learninglink.oup.com/access/content/life-12e-student-resources/hillis12e-life-chapter-13-animation-1']],
+ 'chargaff':[
+  ['j','Chargaff (1950)','Experientia 6:201','Chargaff\'s summary of his base measurements in DNA from different species, the source of "Chargaff\'s rules".','https://doi.org/10.1007/BF02173653'],
+  ['j','Gardner et al. (2002): the malaria parasite genome','Nature 419:498','The AT-rich end of the scale: the overall A + T content is <em>80.6%</em>.','https://doi.org/10.1038/nature01097'],
+  ['j','Bentley et al. (2002): the <i>Streptomyces coelicolor</i> genome','Nature 417:141','The GC-rich end of the scale: <em>72.1%</em> G + C.','https://doi.org/10.1038/417141a']],
+ 'helix':[
+  ['j','Watson & Crick (1953)','Nature 171:737 · about one page','Find the numbers: <em>3.4 Å</em> between bases, a repeat after <em>34 Å</em>, phosphorus <em>10 Å</em> from the axis.','https://doi.org/10.1038/171737a0'],
+  ['j','Franklin & Gosling (1953)','Nature 171:740','The X-ray evidence published in the same issue, including the photograph now called <em>Photo 51</em>.','https://doi.org/10.1038/171740a0'],
+  ['v','Rosalind Franklin: DNA\'s unsung hero','TED-Ed · 4 min','How Franklin\'s X-ray work shaped the model, and why her credit came late.','https://ed.ted.com/lessons/rosalind-franklin-dna-s-unsung-hero-claudio-l-guerra'],
+  ['d','PDB-101 Molecule of the Month: DNA','RCSB Protein Data Bank','Real DNA structures explained for beginners, with 3D views.','https://pdb101.rcsb.org/motm/23'],
+  ['j','Wang (1979): the helical repeat of DNA in solution','PNAS 76:200','Why the textbook "10 base pairs per turn" is about <em>10.4</em> in water.','https://doi.org/10.1073/pnas.76.1.200']],
+ 'pairing':[
+  ['i','PDB 1BNA: the Drew–Dickerson dodecamer','RCSB Protein Data Bank · 3D structure','The self-pairing <em>CGCGAATTCGCG</em> double helix, solved by X-ray crystallography in 1981. Rotate it and find the A–T and G–C pairs.','https://www.rcsb.org/structure/1BNA'],
+  ['d','OpenStax Biology 2e, Section 14.1','Free textbook','Chargaff\'s rules and base pairing in the double helix.','https://openstax.org/books/biology-2e/pages/14-1-historical-basis-of-modern-understanding']],
+ 'bangladesh':[
+  ['d','The Deoxyribonucleic Acid (DNA) Act, 2014','Authentic English text · Bangladesh Gazette, 2017','The definitions near the start: a "DNA profile" uses <em>at least 10</em> genetic markers.','https://www.dpp.gov.bd/bgpress/bangla/index.php/home/download_file/gazettes/20110_29510.pdf'],
+  ['n','"DNA tests could be decisive to identify bodies"','Dhaka Tribune · April 2014','How 322 unidentified Rana Plaza victims were matched with 561 family samples, and why 112 were still unknown.','https://www.dhakatribune.com/bangladesh/bangladesh-others/57988/%E2%80%98dna-tests-could-be-decisive-to-identify-bodies%E2%80%99'],
+  ['n','Forensic DNA Laboratory Advisory Council meets','BSS (national news agency) · 2025','The lab\'s history since 2006 and the eight divisional DNA screening labs.','https://www.bssnews.net/news/359480'],
+  ['j','1000 Genomes Project Consortium (2015)','Nature 526:68 · open access','A typical genome differs from the reference at <em>4.1–5.0 million</em> sites. Find BEB, the Bangladesh sample, in Figure 1.','https://doi.org/10.1038/nature15393']]
+};
+document.querySelectorAll('[data-refs]').forEach(box=>{const L=R[box.dataset.refs]||[];
+ box.innerHTML=`<h3>See the real science</h3><p>Optional papers, data and videos. Find the figure or table named, and read its legend first.</p><div class="rgrid">${L.map(r=>`<article class="rc"><span class="rt t-${r[0]}"><svg viewBox="0 0 16 16" aria-hidden="true">${IC[r[0]]}</svg>${TN[r[0]]}</span><b>${r[1]}</b><span class="m">${r[2]}</span><p class="look">${r[3]}</p><a class="go" href="${r[4]}" target="_blank" rel="noopener noreferrer">${r[0]==='v'?'Watch':'Open'} ↗</a></article>`).join('')}</div>`});
+
+/* ---------- flashcards ---------- */
+{
+const FC=[['What did Griffith\'s mixed injection show?','Something from dead S cells turned living R cells into S cells, and the change was inherited: transformation.'],['Avery\'s key enzyme result?','Only DNase stopped transformation. Protease and RNase did not.'],['³⁵S labels…? ³²P labels…?','³⁵S: protein (sulfur). ³²P: DNA (phosphorus).'],['Where did the ³²P go in the blender experiment?','Into the cells (the pellet), and on into the new phages.'],['Chargaff\'s rules?','A = T and G = C, so purines = pyrimidines.'],['If A = 30%, what is G?','20%. T = 30%, so G + C = 40%, and G = C = 20%.'],['Who took the X-ray photo known as Photo 51?','Rosalind Franklin and Raymond Gosling, at King\'s College London.'],['Hydrogen bonds in A–T? In G–C?','A–T: 2. G–C: 3.'],['Partner of 5′-ATGC-3′, written 5′→3′?','5′-GCAT-3′. Complement first, reverse second.'],['What does a forensic DNA profile compare?','Repeat numbers at STR markers: one number from each parent.']];
+$('flash').innerHTML=FC.map(c=>`<button type="button" class="fc" aria-pressed="false"><span class="fi"><span class="f1">${c[0]}<small>Tap to flip</small></span><span class="f2">${c[1]}</span></span></button>`).join('');
+$('flash').onclick=e=>{const b=e.target.closest('.fc');if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')};
+}
+
+/* ---------- Bangla toggle ---------- */
+const bnSet=v=>{document.body.classList.toggle('bn-on',v);$('bnt').setAttribute('aria-pressed',v);S.bn=v;save()};
+$('bnt').onclick=()=>bnSet(!S.bn);bnSet(!!S.bn);
+
+/* ---------- own words ---------- */
+$('own').value=S.own||'';$('own').oninput=e=>{S.own=e.target.value;save()};
+
+/* ---------- navigation ---------- */
+const secs=[...document.querySelectorAll('.lesson')];const ids=secs.map(s=>s.id);
+const lessonIds=ids.filter(i=>!['start','quiz','finish'].includes(i)),NL=lessonIds.length,NC=Object.keys(CK).length;
+document.body.classList.add('paged');
+function nav(){const cur=ids.indexOf((location.hash||'#start').slice(1));const n=lessonIds.filter(i=>S.seen.includes(i)).length;
+ const st=Object.keys(S.checks).filter(k=>CK[k]).length;$('ptext').textContent=`${n} of ${NL} lessons · ★ ${st}/${NC}${S.quiz.passed?' · quiz passed':''}`;$('bar').style.width=((n+(S.quiz.passed?1:0))/(NL+1)*100)+'%';
+ $('rail').innerHTML=secs.map((s,i)=>`<a href="#${s.id}" class="${i===cur?'on':''} ${S.seen.includes(s.id)||(s.id==='quiz'&&S.quiz.passed)?'done':''} ${s.id==='quiz'?'quiz':''}"><span class="d">${s.id==='quiz'?'?':i===0?'★':i===ids.length-1?'✓':i}</span><span class="t">${s.dataset.t}</span></a>`).join('');}
+function show(){let id=(location.hash||'#start').slice(1);if(!ids.includes(id))id='start';secs.forEach(s=>s.classList.toggle('on',s.id===id));[...$(id).children].forEach((c,k)=>c.style.setProperty('--i',Math.min(k,8)));const i=ids.indexOf(id);
+ if(!S.seen.includes(id)){S.seen.push(id);save()}
+ $('prev').disabled=i===0;$('next').disabled=i===ids.length-1;$('next').textContent=ids[i+1]==='quiz'?'Go to quiz':ids[i+1]==='finish'?'Finish':'Next';$('where').textContent=`${i+1} / ${ids.length} · ${secs[i].dataset.t}`;
+ if(id==='quiz')quiz();nav();window.scrollTo(0,0);requestAnimationFrame(()=>window.scrollTo(0,0));const on=document.querySelector('.rail a.on'),rl=$('rail');if(on&&rl.scrollWidth>rl.clientWidth)rl.scrollLeft=on.offsetLeft-rl.clientWidth/2}
+const go=d=>{const i=ids.indexOf((location.hash||'#start').slice(1));location.hash=ids[Math.max(0,Math.min(ids.length-1,(i<0?0:i)+d))]};
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.go});
+addEventListener('hashchange',show);
+finish();show();
+}
+</script>
+</body>
+</html>
