@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&family=Hind+Siliguri:wght@400;600&display=swap">
 <style>
 /* VOICE everyday learning: friendly, clear, confident
-   IDEA a BioSol Centre course page: deep teal and terracotta, clean and calm
+   IDEA a Biomedical Science Learning Hub course page: deep teal and terracotta, clean and calm
    PICTURE ribose to hairpin to tRNA to virus, then working labs and puzzles (DNA or RNA sorter, hairpin folder, ribosome codon game, tRNA cloverleaf, noncoding RNA matching, RNA lifetime scale, virus mutation simulator, which-test puzzle)
    COLOUR white ground, deep teal dominant, terracotta orange buttons and accents
    TYPE Inter + IBM Plex Mono + Hind Siliguri for Bangla
@@ -1079,7 +1079,7 @@ function finish(){if(!S.quiz.passed)return;$('fintitle').textContent='Module 101
  const id='MB101-05-'+(S.id||(S.id=Math.random().toString(36).slice(2,8).toUpperCase()));save();
  const d=new Date(),ds=d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
  $('finbody').innerHTML=`<p><label for="nm">Your name for the completion card</label><br><input type="text" id="nm" value="${(S.name||'').replace(/[&<>"']/g,'')}" placeholder="Full name"></p>
- <div class="cert"><small>Completion record</small><h2>Genome Organization and DNA Packaging</h2><div class="nm" id="nmout">${S.name?S.name.replace(/[&<>"']/g,''):'Your name'}</div><p>completed Module 101.05 of MBIO 101 Foundations of Molecular Biology, best quiz score ${S.quiz.best}/10.</p><small>${ds} · ID ${id} · Course developed by Rahat Alam · BioSol Centre</small></div>
+ <div class="cert"><small>Completion record</small><h2>Genome Organization and DNA Packaging</h2><div class="nm" id="nmout">${S.name?S.name.replace(/[&<>"']/g,''):'Your name'}</div><p>completed Module 101.05 of MBIO 101 Foundations of Molecular Biology, best quiz score ${S.quiz.best}/10.</p><small>${ds} · ID ${id} · Course developed by Rahat Alam · Biomedical Science Learning Hub</small></div>
  <p>Next: <a href="mbio101-module-06.html">Module 101.06 Central Dogma and DNA Replication →</a></p>`;
  $('nm').oninput=e=>{S.name=e.target.value;$('nmout').textContent=S.name||'Your name';save()}}
 function confetti(){if(RM||document.documentElement.classList.contains('vl-motion-off'))return;const cv=$('confetti'),x=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;const col=['#f2a65e','#e59563','#7cc6c4','#5fd39b','#0c5059'];
