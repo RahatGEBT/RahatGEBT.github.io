@@ -1080,7 +1080,7 @@ function finish(){if(!S.quiz.passed)return;$('fintitle').textContent='Module 101
  const d=new Date(),ds=d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
  $('finbody').innerHTML=`<p><label for="nm">Your name for the completion card</label><br><input type="text" id="nm" value="${(S.name||'').replace(/[&<>"']/g,'')}" placeholder="Full name"></p>
  <div class="cert"><small>Completion record</small><h2>Genome Organization and DNA Packaging</h2><div class="nm" id="nmout">${S.name?S.name.replace(/[&<>"']/g,''):'Your name'}</div><p>completed Module 101.05 of MBIO 101 Foundations of Molecular Biology, best quiz score ${S.quiz.best}/10.</p><small>${ds} · ID ${id} · Course developed by Rahat Alam · BioSol Centre</small></div>
- <p>Next: Module 101.06 DNA Replication. <a href="mbio-syllabus.html#mbio101">See the syllabus</a></p>`;
+ <p>Next: <a href="mbio101-module-06.html">Module 101.06 Central Dogma and DNA Replication →</a></p>`;
  $('nm').oninput=e=>{S.name=e.target.value;$('nmout').textContent=S.name||'Your name';save()}}
 function confetti(){if(RM||document.documentElement.classList.contains('vl-motion-off'))return;const cv=$('confetti'),x=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;const col=['#f2a65e','#e59563','#7cc6c4','#5fd39b','#0c5059'];
  const P=Array.from({length:140},()=>({x:innerWidth/2,y:innerHeight*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*13-4,r:Math.random()*6+4,c:col[Math.floor(Math.random()*5)],a:Math.random()*6}));let f=0;
