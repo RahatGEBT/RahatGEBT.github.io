@@ -64,6 +64,9 @@ button.ghost{background:transparent;color:var(--hx);border-color:var(--hx)}butto
 .tnote{font-size:13px;color:var(--mute);margin:8px 0 0}
 .speaking .av2 span.on{animation:pulse 1s ease-in-out infinite}
 </style>
+
+<!-- BSLH shared learning interface -->
+<link rel="stylesheet" href="../../assets/learning/learning.css">
 </head>
 <body>
 
@@ -613,7 +616,7 @@ a.btn{display:inline-block;background:var(--hx,#c4703f);color:#fff;font-weight:7
   <div class="split">
     <div><b class="n">8/10</b><b>to pass</b> · Each quiz takes 10 questions from a bigger bank. After you submit, you see the right answer, why, and a link back to the lesson.</div>
     <div><b class="n">3</b><b>tries, then wait</b> · If you miss the pass mark, you can retake twice right away. After three misses, the quiz opens again in 24 hours. The pre-test here is not graded.</div>
-    <div><b class="n">ID</b><b>completion card</b> · Each module you pass gives a completion card with its own ID. The final exam and course certificate will open later.</div>
+    <div><b class="n">ID</b><b>completion card</b> · Each module you pass gives a completion card with its own ID. The final exam is planned for a future release. Module progress is a learning milestone, not an academic credential.</div>
   </div>
   <h3>Study on a phone</h3>
   <p>Use the Back and Next buttons at the bottom of the screen. All the pictures and puzzles are built into the page, so they work without videos. Save data by watching the optional videos on Wi-Fi.</p>
@@ -763,5 +766,9 @@ addEventListener('hashchange',show);show();
 }
 </script>
 <script>(()=>{const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let motion=rm;try{motion=rm||localStorage.getItem('mbio-visual-motion')==='off'}catch(e){};const mb=document.querySelector('.vl-motion');function motionSet(){document.documentElement.classList.toggle('vl-motion-off',motion);if(mb){mb.textContent=motion?'Reduced motion':'Reduce motion';mb.setAttribute('aria-pressed',String(!motion))}if(motion)document.querySelectorAll('[data-vl-act=play][data-playing=true]').forEach(b=>b.click());try{localStorage.setItem('mbio-visual-motion',motion?'off':'on')}catch(e){}}if(mb)mb.addEventListener('click',()=>{motion=!motion;motionSet()});motionSet();document.querySelectorAll('[data-vl-steps]').forEach(lab=>{const steps=JSON.parse(lab.dataset.vlSteps);let step=0,timer=null;const p=lab.querySelector('[data-vl-act=play]');const stop=()=>{clearInterval(timer);timer=null;p.dataset.playing='false';p.textContent='Play animation'};const render=()=>{lab.querySelectorAll('[data-node]').forEach((el,i)=>{el.classList.toggle('active',i===step);el.classList.toggle('past',i<step)});lab.querySelectorAll('[data-flow]').forEach((el,i)=>el.classList.toggle('active',i===step-1));lab.querySelector('.vl-status').textContent=`Step ${step+1} of ${steps.length}`;lab.querySelector('.vl-steps').innerHTML=steps.map((_,i)=>`<span class="${i<=step?'active':''}"></span>`).join('');lab.querySelector('.vl-lesson b').textContent=steps[step][0];lab.querySelector('.vl-lesson p').textContent=steps[step][1];lab.querySelector('[data-vl-act=prev]').disabled=step===0;lab.querySelector('[data-vl-act=next]').disabled=step===steps.length-1};lab.querySelector('.vl-controls').addEventListener('click',e=>{const b=e.target.closest('[data-vl-act]');if(!b)return;const a=b.dataset.vlAct;if(a==='play'){if(timer){stop();return}if(step===steps.length-1)step=0;render();p.dataset.playing='true';p.textContent='Pause';timer=setInterval(()=>{if(step>=steps.length-1){stop();return}step++;render();if(step===steps.length-1)stop()},3500)}else{stop();step=a==='reset'?0:a==='prev'?Math.max(0,step-1):Math.min(steps.length-1,step+1);render()}});addEventListener('hashchange',stop);document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});render()});document.querySelectorAll('.vl-mc').forEach(box=>{box.addEventListener('click',e=>{const b=e.target.closest('[data-vl-choice]');if(!b)return;let i=+b.dataset.vlChoice;const ok=i===+box.dataset.answer;box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const fb=box.querySelector('.vl-feedback');fb.textContent=(ok?'Correct — ':'Try again — ')+JSON.parse(box.dataset.feedback)[i];fb.style.borderLeft='4px solid '+(ok?'var(--ok)':'var(--no)')})});})();</script>
+
+<!-- BSLH shared learning interface -->
+<script src="../../assets/learning/catalogue.js"></script>
+<script src="../../assets/learning/learning.js" data-root="../../" data-page="module" data-path="molecular-biology/mbio101/mbio101-module-00.html"></script>
 </body>
 </html>
