@@ -34,6 +34,36 @@ p{margin:.6em 0;max-width:68ch}a{color:var(--teal)}
 
 <!-- BSLH shared learning interface -->
 <link rel="stylesheet" href="../assets/learning/learning.css">
+<style id="bslh-about-style">
+/* BSLH About section: scoped, self-contained, responsive. */
+#bslh-about{--ba-bg:#fff;--ba-ink:#183237;--ba-muted:#526b70;--ba-line:#d8e5e3;--ba-accent:#0c6262;--ba-soft:#eaf4f1;box-sizing:border-box;width:min(calc(100% - 32px),1160px);max-width:none;margin:42px auto 36px;padding:clamp(18px,3vw,30px);border:1px solid var(--ba-line);border-radius:16px;background:var(--ba-bg);color:var(--ba-ink);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:left}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #bslh-about{--ba-bg:#16292d;--ba-ink:#e8f4f2;--ba-muted:#afc5c5;--ba-line:#355055;--ba-accent:#96ded2;--ba-soft:#203b3c}}
+:root[data-theme=dark] #bslh-about{--ba-bg:#16292d;--ba-ink:#e8f4f2;--ba-muted:#afc5c5;--ba-line:#355055;--ba-accent:#96ded2;--ba-soft:#203b3c}
+#bslh-about *{box-sizing:border-box;min-width:0}
+#bslh-about .bslh-about-heading{margin:0 0 23px;padding-bottom:18px;border-bottom:1px solid var(--ba-line)}
+#bslh-about h2{font-size:clamp(23px,2.7vw,31px);font-weight:750;letter-spacing:-.035em;line-height:1.2;margin:5px 0 8px;color:var(--ba-ink)}
+#bslh-about p{font-size:14px;line-height:1.7;color:var(--ba-muted);margin:0 0 10px;max-width:76ch;overflow-wrap:anywhere}
+#bslh-about .bslh-about-heading p.eyebrow{font:700 11px/1.5 ui-monospace,monospace;color:var(--ba-accent);letter-spacing:.12em;text-transform:uppercase;margin:0}
+#bslh-about .bslh-about-heading p:last-child{font-size:15px;margin:0}
+#bslh-about .bslh-about-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+#bslh-about .bslh-about-grid>div+div{border-left:1px solid var(--ba-line);padding-left:28px}
+#bslh-about h3{font-size:16px;font-weight:700;letter-spacing:0;margin:0 0 10px;line-height:1.4;color:var(--ba-ink)}
+#bslh-about .bslh-author-name{font-size:21px;font-weight:750;line-height:1.25;letter-spacing:-.025em;color:var(--ba-ink);margin:0 0 4px}
+#bslh-about .bslh-author-role{font-size:14px;color:var(--ba-muted);margin:0 0 16px}
+#bslh-about strong{color:var(--ba-ink);font-weight:700}
+#bslh-about .bslh-feedback{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:18px;margin-top:18px;border:1px solid var(--ba-line);border-radius:11px;background:var(--ba-soft)}
+#bslh-about .bslh-feedback h3{margin:0 0 4px}
+#bslh-about .bslh-feedback p{margin:0}
+#bslh-about .bslh-email{flex:0 0 auto;max-width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:1px solid var(--ba-accent);border-radius:8px;padding:9px 14px;color:var(--ba-accent);text-decoration:none;font-weight:700;font-size:13px;overflow-wrap:anywhere}
+#bslh-about .bslh-email:hover{background:var(--ba-bg)}
+#bslh-about .bslh-email svg{flex:0 0 17px}
+#bslh-about a:focus-visible,#bslh-site-footer a:focus-visible{outline:3px solid #e68f54;outline-offset:4px}
+#bslh-site-footer{background:#103e46;color:#d3e7e7;padding:22px 0;border:0;font:14px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:left}
+#bslh-site-footer .bslh-footer-inner{box-sizing:border-box;width:min(calc(100% - 32px),1160px);margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#bslh-site-footer p{color:#d3e7e7;margin:0;max-width:none;font:inherit}
+#bslh-site-footer a{color:#f1ffff;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+@media(max-width:760px){#bslh-about .bslh-about-grid{grid-template-columns:1fr;gap:16px}#bslh-about .bslh-about-grid>div+div{border-left:0;border-top:1px solid var(--ba-line);padding:16px 0 0}#bslh-about .bslh-feedback{flex-direction:column;align-items:stretch}#bslh-about .bslh-email{align-self:flex-start;flex:0 1 auto}#bslh-site-footer .bslh-footer-inner{align-items:flex-start;flex-direction:column}}
+</style>
 </head>
 <body>
 <style>
@@ -320,8 +350,15 @@ footer{background:var(--deep);color:#cfe5e6;padding:26px 0;font-size:14px}footer
 <li>World Health Organization. Laboratory Biosafety Manual, 4th edition (2020).</li>
 </ul>
 </div></section>
-<aside class="lh-use-notice" aria-label="About this educational initiative"><p class="lh-notice-kicker">ABOUT THIS LEARNING HUB</p><p class="lh-notice-credit">Course developed by <strong>Rahat Alam</strong>, Associate Researcher, Tisch Cancer Institute, Icahn School of Medicine at Mount Sinai.</p><p>This is an independent, volunteer-led initiative created exclusively for educational purposes and made freely accessible for personal, non-commercial learning. No institutional endorsement or academic accreditation is implied. The materials are not medical advice or a substitute for supervised professional training.</p><p><strong>© 2026 Rahat Alam. All rights reserved for original BSLH materials.</strong> Commercial or business use is prohibited without prior written permission. Please do not copy, reproduce, redistribute, republish, or adapt the original materials without permission, except as permitted by law. Third-party resources remain subject to their respective owners’ rights and terms.</p><p><strong>Help improve BSLH.</strong> This platform is under active development. If you encounter a bug, error, scientific inaccuracy, or have a suggestion, please email <a href="mailto:rahatalam1643@gmail.com">rahatalam1643@gmail.com</a>. Your feedback is welcome and appreciated.</p></aside>
-<footer><div class="wrap">Course developed by <b>Rahat Alam</b>, Associate Researcher, Tisch Cancer Institute, Icahn School of Medicine at Mount Sinai.</div></footer>
+<section id="bslh-about" aria-labelledby="bslh-about-title">
+<div class="bslh-about-heading"><p class="eyebrow">About this learning hub</p><h2 id="bslh-about-title">An independent educational initiative</h2><p>Self-paced lessons connect scientific concepts, visual explanations and research applications.</p></div>
+<div class="bslh-about-grid">
+<div><h3>Course developed by</h3><p class="bslh-author-name">Rahat Alam</p><p class="bslh-author-role">Associate Researcher<br>Tisch Cancer Institute<br>Icahn School of Medicine at Mount Sinai</p><p>This is an independent, volunteer-led initiative created exclusively for educational purposes and made freely accessible for personal, non-commercial learning.</p><p>No institutional endorsement or academic accreditation is implied. The materials are not medical advice or a substitute for supervised professional training.</p></div>
+<div><h3>Copyright &amp; permitted use</h3><p><strong>© 2026 Rahat Alam. All rights reserved for original BSLH materials.</strong></p><p>Commercial or business use is prohibited without prior written permission. Please do not copy, reproduce, redistribute, republish, or adapt the original materials without permission, except as permitted by law.</p><p>Third-party resources remain subject to their respective owners’ rights and terms.</p></div>
+</div>
+<div class="bslh-feedback"><div><h3>Help improve BSLH</h3><p>This platform is under active development. If you encounter a bug, error, scientific inaccuracy, or have a suggestion, please email us. Your feedback is welcome and appreciated.</p></div><a class="bslh-email" href="mailto:rahatalam1643@gmail.com"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>rahatalam1643@gmail.com</span></a></div>
+</section>
+<footer id="bslh-site-footer"><div class="bslh-footer-inner"><p>Biomedical Science Learning Hub (BSLH) · Free-to-access education</p><a href="../">All courses</a></div></footer>
 <script>
 {
 const set=(id,open)=>document.querySelectorAll('#'+id+' details').forEach(x=>x.open=open);
