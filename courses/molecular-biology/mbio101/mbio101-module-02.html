@@ -41,6 +41,27 @@ button.ghost{background:transparent;color:var(--hx);border-color:var(--hx)}butto
 
 <!-- BSLH shared learning interface -->
 <link rel="stylesheet" href="../../assets/learning/learning.css">
+<style id="bslh-module-navigation">
+/* Module navigation only; lesson styles and layout remain untouched. */
+header.bslh-module-header{box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(140px,1fr) auto;align-items:center;justify-content:normal;gap:clamp(18px,3vw,48px);padding:14px clamp(16px,4vw,64px);background:#0c5059;color:#fff;border-bottom:1px solid #ffffff24;box-shadow:0 2px 8px #092e3814;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.35;text-align:left;}
+header.bslh-module-header>.bslh-identity{grid-area:auto;display:flex;align-items:center;gap:14px;min-width:0;margin:0;}
+header.bslh-module-header .bslh-syllabus{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 13px;box-sizing:border-box;margin:0;border:1px solid #ffffff50;border-radius:7px;color:#f6ffff;background:#ffffff08;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap;}
+header.bslh-module-header .bslh-syllabus:hover{background:#ffffff18;border-color:#ffffff90;text-decoration:none;}
+header.bslh-module-header .bslh-course{min-width:0;padding-left:14px;border-left:1px solid #ffffff30;display:flex;flex-direction:column;gap:2px;}
+header.bslh-module-header .bslh-course b{color:#fff;font-size:15px;font-weight:700;line-height:1.35;letter-spacing:.005em;}
+header.bslh-module-header .bslh-course .sub{display:block;color:#c6e0e3;font-size:12px;font-weight:400;line-height:1.35;}
+header.bslh-module-header>.bslh-progress{grid-area:auto;display:flex;flex-direction:column;gap:6px;min-width:0;width:100%;margin:0;padding:0;line-height:1.3;color:#d8ebed;}
+header.bslh-module-header #ptext{display:block;order:0;font-size:12px;font-weight:500;line-height:1.35;white-space:normal;color:#e1f0f0;text-align:left;}
+header.bslh-module-header .bslh-progress .progress,header.bslh-module-header .bslh-progress>i{order:1;display:block;box-sizing:border-box;width:100%;height:6px;min-width:0;max-width:none;min-height:0;margin:0;padding:0;border:0;border-radius:999px;overflow:hidden;background:#ffffff30;}
+header.bslh-module-header #pbar,header.bslh-module-header #bar{display:block;height:100%;border-radius:999px;background:#f2ac68;text-decoration:none;}
+header.bslh-module-header>.bslh-actions{grid-area:auto;display:flex;align-items:center;justify-content:flex-end;gap:0;margin:0;}
+header.bslh-module-header .bslh-actions>button[data-go]{display:inline-flex;justify-content:center;align-items:center;min-height:42px;padding:9px 18px;border:1px solid #ffffff20;border-radius:7px;background:#a65026;color:#fff;font:600 14px/1.3 Inter,system-ui,sans-serif;white-space:nowrap;cursor:pointer;box-shadow:none;}
+header.bslh-module-header .bslh-actions>button[data-go]:hover{background:#8f421e;}
+header.bslh-module-header :focus-visible{outline:2px solid #ffd298;outline-offset:3px;}
+[data-bslh-retired-control]{display:none!important;}
+@media(max-width:760px){header.bslh-module-header{grid-template-columns:minmax(0,1fr) auto;gap:10px 12px;padding:11px 16px;}header.bslh-module-header>.bslh-identity{grid-area:1/1/2/2;gap:9px;}header.bslh-module-header>.bslh-actions{grid-area:1/2/2/3;}header.bslh-module-header>.bslh-progress{grid-area:2/1/3/3;gap:4px;}header.bslh-module-header .bslh-course{padding-left:9px;}header.bslh-module-header .bslh-course b{font-size:13px;}header.bslh-module-header .bslh-course .sub{display:none;}header.bslh-module-header .bslh-syllabus{padding:6px 9px;min-height:36px;font-size:12px;}header.bslh-module-header .bslh-actions>button[data-go]{padding:7px 11px;min-height:38px;font-size:12px;}}
+@media(prefers-reduced-motion:reduce){header.bslh-module-header #pbar,header.bslh-module-header #bar{transition:none!important;}}
+</style>
 </head>
 <body>
 
@@ -418,12 +439,7 @@ input[type=text]{font:16px Inter,system-ui,sans-serif;padding:10px 12px;border-r
 @media(max-width:480px){.race{gap:8px}.beaker .ph{font-size:24px}.hbars div{grid-template-columns:7em minmax(0,1fr) 3.4em}.grp .row{grid-template-columns:5.6em minmax(0,1fr) 5.4em;font-size:13px}}
 </style>
 
-<header class="top">
-  <div><a class="syl" href="../index.html">← Syllabus</a> <b>MBIO 101 · Module 101.02</b> <span class="sub">Foundations of Molecular Biology</span></div>
-  <div class="meter" aria-label="Module progress"><i><s id="bar"></s></i><span id="ptext">0 of 8 lessons</span></div>
-  <button type="button" class="bnt" id="bnt" aria-pressed="false" title="Show Bangla meanings">বাংলা</button>
-  <button type="button" data-go="quiz">Quiz</button>
-</header>
+<header class="top bslh-module-header"><div class="bslh-identity"><a class="syl bslh-syllabus" href="../index.html">Syllabus</a><div class="bslh-course"><b>MBIO 101 · Module 101.02</b><span class="sub">Foundations of Molecular Biology</span></div></div><div class="meter bslh-progress" aria-label="Module progress"><i><s id="bar"></s></i><span id="ptext">0 of 8 lessons</span></div><div class="header-actions bslh-actions"><button type="button" data-go="quiz">Take quiz</button><button hidden data-bslh-retired-control="true" type="button" class="bnt" id="bnt" aria-pressed="false" title="Show Bangla meanings">বাংলা</button></div></header>
 
 <div class="shell">
 <nav class="rail" id="rail" aria-label="Lessons"></nav>
@@ -451,7 +467,7 @@ input[type=text]{font:16px Inter,system-ui,sans-serif;padding:10px 12px;border-r
   </div>
   <div class="story"><b>A question to keep in mind.</b> A student extracts DNA from a cheek swab and leaves it in plain water on the bench over a long weekend. On Monday the DNA on the gel is only a faint smear. A labmate says: "You should have used TE." What is TE, and why would it help? You will answer this yourself in Lesson 6. <small>(Example scenario.)</small></div>
   <h3>How this module works</h3>
-  <ul class="steps"><li>8 short lessons</li><li>Build-it labs and simulators</li><li>Fun facts</li><li>Quick check in every lesson</li><li>Earn a ★ for each check you get right</li><li>Graded quiz: 10 questions, pass at 80%</li><li>Tap a dotted word for its meaning</li><li>Bangla speaker? Tap <b class="bn">বাংলা</b> at the top</li></ul>
+  <ul class="steps"><li>8 short lessons</li><li>Build-it labs and simulators</li><li>Fun facts</li><li>Quick check in every lesson</li><li>Earn a ★ for each check you get right</li><li>Graded quiz: 10 questions, pass at 80%</li><li>Tap a dotted word for its meaning</li><li hidden data-bslh-retired-control="true">Bangla speaker? Tap <b class="bn">বাংলা</b> at the top</li></ul>
   <h3>How to read each lesson</h3>
   <p>Every lesson is written so you can learn by reading alone. Look out for these boxes:</p>
   <div class="legendbox"><div><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#0c5059"/><path d="M13 21a5 5 0 0 1 0-7l3-3a5 5 0 0 1 7 7l-1.5 1.5M27 19a5 5 0 0 1 0 7l-3 3a5 5 0 0 1-7-7l1.5-1.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg><span><b>Think of it like…</b> a real-life comparison</span></div><div><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#e8a33d"/><path d="M20 9l3.3 6.8 7.5 1.1-5.4 5.3 1.3 7.4L20 26.1l-6.7 3.5 1.3-7.4-5.4-5.3 7.5-1.1z" fill="#fff"/></svg><span><b>Remember it</b> a short memory trick</span></div><div><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#b23b3b"/><path d="M20 10v13" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="20" cy="29" r="2.2" fill="#fff"/></svg><span><b>Common mistake</b> what many students get wrong</span></div></div>
@@ -770,7 +786,7 @@ input[type=text]{font:16px Inter,system-ui,sans-serif;padding:10px 12px;border-r
   <li><b>TE: Tris for pH, EDTA stops Enzymes.</b> No Mg, no cut.</li>
   <li><b>As sits under P:</b> same shape, weaker bonds.</li></ul></div></div>
   <h3>Glossary</h3>
-  <p class="src">Tap <b class="bn">বাংলা</b> at the top to add Bangla meanings.</p>
+  <p hidden data-bslh-retired-control="true" class="src">Tap <b class="bn">বাংলা</b> at the top to add Bangla meanings.</p>
   <div class="scroll"><table class="tbl stack"><thead><tr><th>Term</th><th>Meaning</th><th class="bnc">বাংলায়</th></tr></thead><tbody id="gloss"></tbody></table></div>
   <h3>Explain it in your own words</h3>
   <p>Write 3–4 sentences to the student in the opening story. Why did their DNA break down, and how would TE buffer have helped? Try to use the words <i>nuclease</i>, <i>Mg²⁺</i>, <i>EDTA</i> and <i>pH</i>. Your text stays in this browser only.</p>
@@ -1233,7 +1249,7 @@ $('flash').onclick=e=>{const b=e.target.closest('.fc');if(b)b.setAttribute('aria
 
 /* ---------- Bangla toggle ---------- */
 const bnSet=v=>{document.body.classList.toggle('bn-on',v);$('bnt').setAttribute('aria-pressed',v);S.bn=v;save()};
-$('bnt').onclick=()=>bnSet(!S.bn);bnSet(!!S.bn);
+$('bnt').onclick=()=>bnSet(!S.bn);bnSet(false);
 
 /* ---------- own words ---------- */
 $('own').value=S.own||'';$('own').oninput=e=>{S.own=e.target.value;save()};
