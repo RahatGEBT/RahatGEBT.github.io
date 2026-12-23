@@ -164,7 +164,7 @@ footer a{color:#fff}
 .skip:focus{left:1rem;top:1rem;background:#fff;color:var(--deep);padding:.5rem 1rem;z-index:99;border-radius:var(--r-btn)}
 @media print{.jump,.hero .btnrow,.glance .btn{display:none}details.mod{break-inside:avoid}details.mod>*{display:block}}
 
-.release-badge{display:inline-flex;align-items:center;gap:7px;background:#f5bf8f;color:#3e2516;border-radius:999px;padding:.25rem .7rem;font-size:12px;font-weight:700;margin:0 0 .7rem}.release-badge:before{content:"";width:7px;height:7px;background:currentColor;border-radius:50%}.release-track{height:7px;background:var(--chip);border-radius:8px;overflow:hidden;margin:.6rem 0}.release-track span{display:block;height:100%;width:0;background:var(--teal)}.hero .kicker{color:#ffc18e}.release-note{font-size:12px;color:var(--muted);margin-top:.6rem}.hero .btn-primary,.glance .btn-primary{background:#a84920;color:#fff}.hero .btn-primary:hover,.glance .btn-primary:hover{background:#8b3718}details.mod>summary:focus-visible,a:focus-visible{outline:3px solid #df9b63;outline-offset:3px}details.mod>summary{position:relative}details.mod>summary:after{content:"+";font-weight:700;color:var(--teal);font-size:16px;position:absolute;right:.8rem}details.mod[open]>summary:after{content:"−"}details.mod>summary{padding-right:2.2rem}.sectionhead{scroll-margin-top:5rem}section[id]{scroll-margin-top:4.5rem}@media(max-width:500px){details.mod>summary{grid-template-columns:1fr auto;gap:.35rem .6rem;padding:.8rem 2rem .8rem .8rem}.mod .mcode{grid-column:1;grid-row:1}.mod .mtitle{grid-column:1/-1;grid-row:2}.mod .status{grid-column:2;grid-row:1}.jump{position:static}.glance{position:static}.cols{gap:1rem}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.release-badge{display:inline-flex;align-items:center;gap:7px;background:#f5bf8f;color:#3e2516;border-radius:999px;padding:.25rem .7rem;font-size:12px;font-weight:700;margin:0 0 .7rem}.release-badge:before{content:"";width:7px;height:7px;background:currentColor;border-radius:50%}.release-track{height:7px;background:var(--chip);border-radius:8px;overflow:hidden;margin:.6rem 0}.release-track span{display:block;height:100%;width:0;background:var(--teal)}.hero .kicker{color:#ffc18e}.release-note{font-size:12px;color:var(--muted);margin-top:.6rem}.hero .btn-primary,.glance .btn-primary{background:#a84920;color:#fff}.hero .btn-primary:hover,.glance .btn-primary:hover{background:#8b3718}details.mod>summary:focus-visible,a:focus-visible{outline:3px solid #df9b63;outline-offset:3px}details.mod>summary{position:relative}details.mod>summary:after{content:"+";font-weight:700;color:var(--teal);font-size:16px;position:absolute;right:.8rem}details.mod[open]>summary:after{content:"−"}details.mod>summary{padding-right:2.2rem}.sectionhead{scroll-margin-top:5rem}section[id]{scroll-margin-top:4.5rem}@media(max-width:500px){details.mod>summary{grid-template-columns:1fr auto;gap:.35rem .6rem;padding:.8rem 2rem .8rem .8rem}.mod .mcode{grid-column:1;grid-row:1}.mod .mtitle{grid-column:1/-1;grid-row:2}.mod .status{grid-column:2;grid-row:1}.jump{position:static}.glance{position:static}.cols{gap:1rem}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}.opennow{margin:0 0 1.35rem;padding:1rem 1.15rem;border:1px solid var(--line);border-radius:var(--r-card);background:var(--panel)}.opennow h3{margin:0 0 .6rem;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}.opennow ul{display:flex;flex-wrap:wrap;gap:.45rem;list-style:none;margin:0;padding:0}.opennow a{display:inline-flex;gap:.45rem;align-items:baseline;padding:.34rem .75rem;border-radius:999px;background:var(--chip);color:var(--ink);font-size:13px;text-decoration:none;border:1px solid transparent}.opennow a:hover{border-color:var(--teal);color:var(--teal)}.opennow a b{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--teal);font-weight:600}
 </style>
 
 <!-- BSLH shared learning interface -->
@@ -255,8 +255,8 @@ footer a{color:#fff}
           <div class="row"><dt>Sections</dt><dd>4</dd></div>
           <div class="row"><dt>Curriculum entries</dt><dd>19</dd></div>
           <div class="row"><dt>Teaching modules</dt><dd>17</dd></div>
-          <div class="row"><dt>Lesson release</dt><dd id="release-count">3 of 19 listed as open</dd></div>
-          <div class="release-track" role="progressbar" aria-label="Published curriculum entries" aria-valuemin="0" aria-valuemax="19" aria-valuenow="3"><span id="release-fill" style="width:15.7894737%"></span></div>
+          <div class="row"><dt>Lesson release</dt><dd id="release-count">8 of 19 listed as open</dd></div>
+          <div class="release-track" role="progressbar" aria-label="Published curriculum entries" aria-valuemin="0" aria-valuemax="19" aria-valuenow="8"><span id="release-fill" style="width:42.1052632%"></span></div>
           <div class="row"><dt>Level</dt><dd>Basic to advanced</dd></div>
           <div class="row"><dt>Delivery</dt><dd>Self-paced online</dd></div>
           <div class="row"><dt>Prerequisites</dt><dd>MBIO 101 + basic CBIO</dd></div>
@@ -297,6 +297,11 @@ footer a{color:#fff}
   <div class="wrap">
     <h2>Modules</h2>
     <p class="sectionintro">Nineteen curriculum entries: an ungraded orientation and pre-test (101.00), 17 teaching modules (101.01–101.17), and an assessed capstone (101.18). Expand any entry to preview its objectives and topics.</p>
+
+    <div class="opennow" id="open-now" hidden>
+      <h3>Open now</h3>
+      <ul></ul>
+    </div>
 
     <div class="sectionhead" id="section-a">
       <span class="tag">Section A</span>
@@ -346,8 +351,13 @@ footer a{color:#fff}
           <p>Interpret histology images, compare cancer grade and stage, and analyse global cancer incidence and mortality.</p>
           <h4>Research activity</h4>
           <p>Develop a cancer vocabulary notebook using the Global Cancer Observatory and one review article.</p>
+        
+          <h4>Case study</h4>
+          <p>The same disease, different numbers around the world</p>
+          <h4>Inside the module</h4>
+          <p>3 animated explorers · 2 interactive labs · 9 puzzles · 7 charts and diagrams · 16 real images</p>
           <h4>Assessment</h4>
-          <p>10 randomised questions from a 30-question bank; 80% passing score. Browser-local practice assessment.</p>
+          <p>10 randomised questions from a 30-question bank; 80% to pass. Browser-local practice assessment.</p>
         </div>
       </details>
 
@@ -372,8 +382,13 @@ footer a{color:#fff}
           <p>Prepare a research notebook with evidence, a proposed experiment for each mutation, and an explicit statement of uncertainty.</p>
           <h4>Research methods</h4>
           <p>Compare siRNA, shRNA and CRISPR knockout and what each can and cannot show.</p>
+        
+          <h4>Case study</h4>
+          <p>From driver to drug</p>
+          <h4>Inside the module</h4>
+          <p>2 animated explorers · 1 interactive lab · 3 live 3D structures · 11 puzzles · 8 charts · 10 real images</p>
           <h4>Assessment</h4>
-          <p>10 randomised questions from a 32-question bank; 80% passing score. Browser-local practice assessment.</p>
+          <p>10 randomised questions from a 32-question bank; 80% to pass. Browser-local practice assessment.</p>
         </div>
       </details>
 
@@ -396,14 +411,21 @@ footer a{color:#fff}
           <p>Given a tumour's signature profile, predict which repair pathway is broken.</p>
           <h4>Lab card</h4>
           <p>&gamma;H2AX, comet assay and karyotyping.</p>
+        
+          <h4>Case study</h4>
+          <p>From a family history to a drug label</p>
+          <h4>Inside the module</h4>
+          <p>2 animated explorers · 1 interactive model · 2 live 3D structures · 7 puzzles · 11 charts and diagrams · 17 real images</p>
+          <h4>Assessment</h4>
+          <p>10 randomised questions from a 32-question bank; 80% to pass. Browser-local practice assessment.</p>
         </div>
       </details>
 
       <details class="mod">
         <summary>
           <span class="mcode">101.04</span>
-          <span class="mtitle">Carcinogenesis and clonal evolution<span class="mmeta">Section A</span></span>
-          <span class="status">Planned</span>
+          <span class="mtitle">Carcinogenesis and clonal evolution<span class="mmeta">Section A · 7 lessons · 130–170 min</span></span>
+          <a class="status live" href="onco101/onco101-module-04.html">Open module</a>
         </summary>
         <div class="modbody">
           <h4>Objectives</h4>
@@ -418,6 +440,13 @@ footer a{color:#fff}
           <p>Build a phylogenetic tree from multi-region sequencing data and identify the trunk.</p>
           <h4>Lab card</h4>
           <p>Clonal tracing and barcoding.</p>
+        
+          <h4>Case study</h4>
+          <p>Preventing the first hit: two vaccines, two countries</p>
+          <h4>Inside the module</h4>
+          <p>3 animated explorers · 4 interactive labs · 1 live 3D structure · 9 puzzles · 17 charts and diagrams · 21 real images</p>
+          <h4>Assessment</h4>
+          <p>10 randomised questions from a 32-question bank; 80% to pass. Browser-local practice assessment.</p>
         </div>
       </details>
 
@@ -435,8 +464,8 @@ footer a{color:#fff}
       <details class="mod">
         <summary>
           <span class="mcode">101.05</span>
-          <span class="mtitle">The framework, and sustaining proliferation<span class="mmeta">Section B</span></span>
-          <span class="status">Planned</span>
+          <span class="mtitle">The framework, and sustaining proliferation<span class="mmeta">Section B · 7 lessons · 140–180 min</span></span>
+          <a class="status live" href="onco101/onco101-module-05.html">Open module</a>
         </summary>
         <div class="modbody">
           <h4>Objectives</h4>
@@ -451,6 +480,13 @@ footer a{color:#fff}
           <p>Annotate a signalling diagram, marking where three oncogenes and two suppressors act.</p>
           <h4>Measured by / drug</h4>
           <p>Proliferation assays, p-ERK and p-AKT blots, Ki-67, colony formation &middot; trastuzumab, palbociclib.</p>
+        
+          <h4>Case study</h4>
+          <p>One disease, four drugs, four lessons</p>
+          <h4>Inside the module</h4>
+          <p>5 animated explorers · 3 interactive labs · 3 live 3D structures · 9 puzzles · 14 charts and diagrams · 13 real images</p>
+          <h4>Assessment</h4>
+          <p>10 randomised questions from a 32-question bank; 80% to pass. Browser-local practice assessment.</p>
         </div>
       </details>
 
@@ -534,8 +570,8 @@ footer a{color:#fff}
       <details class="mod">
         <summary>
           <span class="mcode">101.09</span>
-          <span class="mtitle">The metastatic cascade<span class="mmeta">Section C</span></span>
-          <span class="status">Planned</span>
+          <span class="mtitle">The metastatic cascade<span class="mmeta">Section C · 7 lessons · 140–180 min</span></span>
+          <a class="status live" href="onco101/onco101-module-09.html">Open module</a>
         </summary>
         <div class="modbody">
           <h4>Objectives</h4>
@@ -550,6 +586,13 @@ footer a{color:#fff}
           <p>Map published evidence onto each stage and mark which stages the data cannot address.</p>
           <h4>Lab card</h4>
           <p>CTC capture, intravital imaging; tail-vein vs orthotopic vs intracardiac injection.</p>
+        
+          <h4>Case study</h4>
+          <p>A blood test after surgery</p>
+          <h4>Inside the module</h4>
+          <p>4 animated explorers · 5 interactive labs · 8 puzzles · 13 charts and diagrams · 10 real images</p>
+          <h4>Assessment</h4>
+          <p>10 randomised questions from a 32-question bank; 80% to pass. Browser-local practice assessment.</p>
         </div>
       </details>
 
@@ -656,8 +699,8 @@ footer a{color:#fff}
       <details class="mod">
         <summary>
           <span class="mcode">101.14</span>
-          <span class="mtitle">Bone biology and bone metastasis<span class="mmeta">Section D</span></span>
-          <span class="status">Planned</span>
+          <span class="mtitle">Bone biology and bone metastasis<span class="mmeta">Section D · 7 lessons · 150–190 min</span></span>
+          <a class="status live" href="onco101/onco101-module-14.html">Open module</a>
         </summary>
         <div class="modbody">
           <h4>Objectives</h4>
@@ -672,14 +715,21 @@ footer a{color:#fff}
           <p>Build the vicious cycle step by step, adding one factor at a time and predicting the effect of blocking each.</p>
           <h4>Lab card</h4>
           <p>Intracardiac and intratibial injection, microCT, bioluminescence, bone histomorphometry, TRAP staining.</p>
+        
+          <h4>Case study</h4>
+          <p>Adjuvant treatment, and the menopause question</p>
+          <h4>Inside the module</h4>
+          <p>3 animated explorers · 5 interactive labs · 2 live 3D structures · 6 puzzles · 11 charts and diagrams · 8 real images</p>
+          <h4>Assessment</h4>
+          <p>10 randomised questions from a 32-question bank; 80% to pass. Browser-local practice assessment.</p>
         </div>
       </details>
 
       <details class="mod">
         <summary>
           <span class="mcode">101.15</span>
-          <span class="mtitle">Dormancy and late recurrence<span class="mmeta">Section D</span></span>
-          <span class="status">Planned</span>
+          <span class="mtitle">Dormancy and late recurrence<span class="mmeta">Section D · 7 lessons · 140–180 min</span></span>
+          <a class="status live" href="onco101/onco101-module-15.html">Open module</a>
         </summary>
         <div class="modbody">
           <h4>Objectives</h4>
@@ -694,6 +744,13 @@ footer a{color:#fff}
           <p>Decide, from a dataset, whether a population is dormant or simply slow-growing, and state what further evidence you need.</p>
           <h4>Lab card</h4>
           <p>Bone marrow DTC assays, label retention, whole-organ clearing and light-sheet imaging, Imaris quantification.</p>
+        
+          <h4>Case study</h4>
+          <p>Immune equilibrium: held, not destroyed</p>
+          <h4>Inside the module</h4>
+          <p>3 animated explorers · 5 interactive labs · 9 puzzles · 9 charts and diagrams · 7 real images</p>
+          <h4>Assessment</h4>
+          <p>10 randomised questions from a 32-question bank; 80% to pass. Browser-local practice assessment.</p>
         </div>
       </details>
 
@@ -801,7 +858,7 @@ footer a{color:#fff}
 
   When the lesson page exists, replace that one line with:
 
-      <a class="status live" href="onco101/onco101-module-07.html">Open</a>
+      <a class="status live" href="onco101/onco101-module-07.html">Open module</a>
 
   (change the number to match). The pill turns orange and becomes
   clickable. Nothing else needs editing.
@@ -832,6 +889,16 @@ footer a{color:#fff}
   const orientation = live.find(a => a.getAttribute('href').endsWith('onco101-module-00.html'));
   const first = orientation || live[0];
   if(first) document.querySelectorAll('.release-start').forEach(a=>{a.href=first.getAttribute('href');a.textContent=orientation?'Start orientation':'Open first released lesson';});
+  const now = document.getElementById('open-now');
+  if(now && n){
+    now.hidden = false;
+    now.querySelector('ul').innerHTML = live.map(a=>{
+      const mod = a.closest('details.mod');
+      const code = mod.querySelector('.mcode').textContent.trim();
+      const title = mod.querySelector('.mtitle').firstChild.textContent.trim();
+      return `<li><a href="${a.getAttribute('href')}"><b>${code}</b> ${title}</a></li>`;
+    }).join('');
+  }
   if(total && n===total) document.getElementById('release-badge').textContent='All lessons listed as open';
 })();
 </script>
